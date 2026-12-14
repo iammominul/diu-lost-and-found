@@ -51,16 +51,15 @@ The live site needs only a browser. To run the project on your own Windows compu
 2. Put the file `.env` in the project folder. It holds the address of the database and is not in this repository because it contains a password. Group members have a copy. To use your own database instead, see below.
 3. Double-click `start.bat`. It opens http://localhost:8000.
 
-On your own computer the admin login is `admin` with the password `admin12345`. This login does not exist on the live site, which has its own database.
+The admin login is `admin` with the password `test12345`. It is also shown on the login page, so the project can be presented and tried out. For real use, change the password with `database/create-admin.php` and remove the note from `admin-login.html`.
 
 ### With your own PostgreSQL database
 
 1. Copy `.env.example` to `.env` and fill in the address of an empty database and any long random text as `HASH_KEY`.
-2. Create the tables with the 14 sample items, then an admin:
+2. Create the tables, the admin login and the 14 sample items:
 
    ```
    C:\xampp\php\php.exe -d extension=pdo_pgsql database/setup.php
-   C:\xampp\php\php.exe -d extension=pdo_pgsql database/create-admin.php
    ```
 
 ### Without internet
@@ -106,11 +105,12 @@ See [Requirements and design](docs/requirements.md) for the functional requireme
 - The server checks every value again, because checks in the browser can be skipped.
 - SQL commands use prepared statements, and text from people is shown as plain text, so neither can run as code.
 - Passwords are stored as hashes. The login cookie can't be read by JavaScript or used by other websites.
-- Only the admin can see claims. Listings never show names or contact details.
+- Only a logged-in admin can see claims. Listings never show names or contact details.
 - One network can send 20 reports and 20 claims an hour, and try 10 wrong passwords in 15 minutes.
 
 ## Limitations
 
+- The admin login is public for the project demo, so anyone can open the admin page. Use made-up names and student IDs.
 - Reports appear without being checked first. A wrong one stays visible until the admin hides it.
 - People who report an item can't change it later. They have to ask the desk.
 - A claim slip can be opened again only in the browser that made it.
