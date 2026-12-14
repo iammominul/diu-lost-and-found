@@ -16,6 +16,7 @@ async function submitLogin(event) {
     loginButton.disabled = true;
     try {
         await logIn(loginForm.elements.username.value.trim(), loginForm.elements.password.value);
+        rememberAdmin(true);
         window.location.replace('admin.html');
     } catch (error) {
         formMessage.textContent = error.message;
@@ -31,6 +32,7 @@ loginForm.addEventListener('submit', submitLogin);
 
 // Already logged in: go straight to the admin page
 getSession().then(function (session) {
+    rememberAdmin(Boolean(session.admin));
     if (session.admin) {
         window.location.replace('admin.html');
     }

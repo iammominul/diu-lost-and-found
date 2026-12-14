@@ -1,6 +1,32 @@
 // js/navbar.js
-// Opens and closes the sidebar on phones and tablets.
-// On desktop the sidebar is always visible, so nothing here is needed.
+// The menu on every page. On phones and tablets it opens and closes.
+// On desktop the sidebar is always visible.
+
+// The menu says "Admin page" while an admin is logged in, and "Admin login"
+// otherwise. This is only a label: the server checks the login on every request.
+const ADMIN_KEY = 'diu-lost-found-admin';
+
+function updateAdminLink() {
+    let isLoggedIn = false;
+    try {
+        isLoggedIn = localStorage.getItem(ADMIN_KEY) === 'yes';
+    } catch (error) {
+        // Local Storage is turned off: keep "Admin login", which also works
+    }
+    const link = document.querySelector('.nav-admin');
+    link.href = isLoggedIn ? 'admin.html' : 'admin-login.html';
+    link.lastChild.textContent = isLoggedIn ? 'Admin page' : 'Admin login';
+}
+
+// Called by the admin pages after logging in or out
+function rememberAdmin(isLoggedIn) {
+    try {
+        localStorage.setItem(ADMIN_KEY, isLoggedIn ? 'yes' : 'no');
+    } catch (error) {
+        return;
+    }
+    updateAdminLink();
+}
 
 function setUpSidebar() {
     const sidebar = document.getElementById('sidebar');
@@ -41,3 +67,4 @@ function setUpSidebar() {
 }
 
 setUpSidebar();
+updateAdminLink();

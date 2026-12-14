@@ -184,6 +184,7 @@ function showTables() {
 // The login ended (or never happened): go to the login page
 function leaveIfLoggedOut(error) {
     if (error.status === 401) {
+        rememberAdmin(false);
         window.location.replace('admin-login.html');
     }
 }
@@ -195,6 +196,7 @@ async function loadTables() {
         leaveIfLoggedOut(error);
         throw error;
     }
+    rememberAdmin(true);
     document.getElementById('admin-content').hidden = false;
     showTables();
 }
@@ -245,6 +247,7 @@ document.getElementById('admin-search').addEventListener('submit', function (eve
 document.getElementById('log-out').addEventListener('click', async function () {
     try {
         await logOut();
+        rememberAdmin(false);
         window.location.replace('admin-login.html');
     } catch (error) {
         showToast(error.message);
