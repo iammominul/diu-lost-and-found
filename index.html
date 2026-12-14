@@ -11,6 +11,12 @@
     <link rel="stylesheet" href="assets/icons/css/solid.min.css">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/navbar.js" defer></script>
+    <script src="js/campus-data.js" defer></script>
+    <script src="js/dates.js" defer></script>
+    <script src="js/sample-data.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/item-card.js" defer></script>
+    <script src="js/home.js" defer></script>
 </head>
 <body>
     <a href="#main" class="skip-link">Skip to content</a>
@@ -37,12 +43,60 @@
         </header>
 
         <main id="main" class="page-main">
-            <header class="page-header">
-                <div>
+            <section class="hero">
+                <div class="hero-text">
                     <h1>Lost something on campus?</h1>
-                    <p>Report it, search what others have found, and collect it at the desk.</p>
+                    <p>Report it, see what others have handed in, and collect it from the lost and found desk at Daffodil Smart City.</p>
+                    <div class="hero-actions">
+                        <a href="report.html" class="button button--light"><i class="fa-solid fa-plus" aria-hidden="true"></i>Report an item</a>
+                        <a href="items.html" class="button button--outline"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Browse items</a>
+                    </div>
                 </div>
-            </header>
+                <img src="assets/img/lost-and-found-box.svg" alt="A box with a lost umbrella, a water bottle and an ID card" width="480" height="380">
+            </section>
+
+            <!-- The numbers are filled in by js/home.js -->
+            <section aria-label="Items so far">
+                <dl class="counts">
+                    <div class="count count--lost"><dt>Still lost</dt><dd data-count="lost"></dd></div>
+                    <div class="count count--found"><dt>Waiting for an owner</dt><dd data-count="found"></dd></div>
+                    <div class="count count--returned"><dt>Returned</dt><dd data-count="returned"></dd></div>
+                </dl>
+            </section>
+
+            <section class="section" aria-labelledby="recent-heading">
+                <div class="section-header">
+                    <h2 id="recent-heading">Newest reports</h2>
+                    <a href="items.html">See all items</a>
+                </div>
+                <ul id="recent-items" class="item-grid"></ul>
+            </section>
+
+            <section class="section" aria-labelledby="steps-heading">
+                <h2 id="steps-heading">How it works</h2>
+                <ol class="steps">
+                    <li class="panel">
+                        <h3>Report</h3>
+                        <p>Say what you lost or found, where and when. Add a photo if you have one.</p>
+                    </li>
+                    <li class="panel">
+                        <h3>Search</h3>
+                        <p>Look through the listings by name, category or place to find a match.</p>
+                    </li>
+                    <li class="panel">
+                        <h3>Collect</h3>
+                        <p>Fill in a claim slip and take it to the desk with your ID card.</p>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="desk panel" aria-labelledby="desk-heading">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <div>
+                    <h2 id="desk-heading">Where to hand in and collect items</h2>
+                    <p><strong data-desk="name"></strong>, <span data-desk="place"></span></p>
+                </div>
+            </section>
         </main>
 
         <footer class="page-footer">

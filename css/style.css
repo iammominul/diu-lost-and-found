@@ -2,6 +2,7 @@
    DIU Lost and Found - styles for every page
    1 Theme   2 Base   3 Layout   4 Buttons   5 Form fields
    6 Filters   7 Item cards   8 Forms   9 Messages
+   10 Home page
    ========================================================================== */
 
 /* ---------- 1 Theme ---------- */
@@ -847,6 +848,173 @@ textarea.control {
 .item-card--new {
     border-color: var(--color-primary);
     box-shadow: 0 0 0 3px #a9d3bf;
+}
+
+/* ---------- 10 Home page ---------- */
+.hero {
+    display: grid;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.75rem 1.25rem;
+    border-radius: var(--radius);
+    background: var(--color-primary);
+    color: #ffffff;
+}
+
+.hero p {
+    max-width: 34rem;
+    margin-top: 0.75rem;
+    color: #e3f2ea;
+    font-size: 1.0625rem;
+}
+
+.hero img {
+    width: 100%;
+    max-width: 15rem;
+    height: auto;
+    margin-inline: auto;
+}
+
+.hero-actions {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.hero :focus-visible {
+    outline-color: var(--color-accent);
+}
+
+.button--light {
+    border-color: #ffffff;
+    color: var(--color-primary-dark);
+}
+
+.button--outline {
+    border-color: #b9dccb;
+    background: transparent;
+    color: #ffffff;
+}
+
+.button--outline:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.counts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+/* The number is shown above its label, but read out after it */
+.count {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding: 0.875rem;
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+}
+
+.count dd {
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.count--lost {
+    background: var(--color-lost-soft);
+    color: var(--color-lost);
+}
+
+.count--found {
+    background: var(--color-found-soft);
+    color: var(--color-found);
+}
+
+.count--returned {
+    background: var(--color-returned-soft);
+    color: var(--color-returned);
+}
+
+.section {
+    margin-top: 2.5rem;
+}
+
+.section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.steps {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+    counter-reset: step;
+}
+
+.steps h3::before {
+    content: counter(step) '. ';
+    color: var(--color-primary);
+}
+
+.steps li {
+    counter-increment: step;
+}
+
+.steps p {
+    margin-top: 0.375rem;
+    color: var(--color-muted);
+}
+
+.desk {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+
+.desk > i {
+    color: var(--color-primary);
+    font-size: 1.75rem;
+}
+
+.desk p {
+    margin-top: 0.25rem;
+}
+
+@media (min-width: 640px) {
+    .hero {
+        grid-template-columns: 1.6fr 1fr;
+        padding: 2.5rem;
+    }
+
+    .hero img {
+        max-width: 18rem;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .count {
+        padding: 1.25rem 1.5rem;
+        font-size: 1rem;
+    }
+
+    .count dd {
+        font-size: 2.25rem;
+    }
+
+    .steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
