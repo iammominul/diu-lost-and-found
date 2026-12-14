@@ -24,12 +24,20 @@ function showActions(item) {
         advice.textContent = 'Is it yours? Get a claim slip, then collect it at the ' + DESK.name + ', ' + DESK.place + '.';
     }
 
-    if (canBeClaimed(item)) {
-        const slip = findSlipByItem(item.id);
-        if (slip) {
-            detailsActions.append(createActionLink('View claim slip', 'claim.html?claim=' + slip.number, 'button'));
-        }
-        detailsActions.append(createActionLink('Claim this item', 'claim.html?item=' + item.id, 'button button--primary'));
+    if (!canBeClaimed(item)) {
+        return;
+    }
+    const claimAddress = 'claim.html?item=' + item.id;
+    const slip = findSlipByItem(item.id);
+    if (slip) {
+        // Someone else can still use the same computer, so claiming stays possible
+        advice.textContent = 'You have slip ' + slip.number + ' for this item. Take it to the ' + DESK.name + ', ' + DESK.place + '.';
+        detailsActions.append(
+            createActionLink('Claim with another ID', claimAddress, 'button'),
+            createActionLink('View claim slip', 'claim.html?claim=' + slip.number, 'button button--primary')
+        );
+    } else {
+        detailsActions.append(createActionLink('Claim this item', claimAddress, 'button button--primary'));
     }
 }
 
