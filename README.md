@@ -123,10 +123,8 @@ See [Requirements and design](docs/requirements.md) for the functional requireme
 
 | Name | Student ID | Role
 |---|---|---|
-| Mominul Islam | 192-15-13156 | Architecture, DevOps, Server (API), DB Design, Project Lead
+| Mominul Islam | 192-15-13156 | Sys architecture, DevOps, server (API), db design, project lead
 | Md Abu Saim Sakib Afridi | 201-15-3355 | UI design, responsive layout
 | Md. Mayen | 024-222000-5101525 | UX, forms and their messages
 | Maidul Islam Moni | 201-15-14136 | Testing on phones, tablets and browsers
 | Mst. Sweety Akter | 221-15-4833 | Debugging, claim form and printable slip
-
-The role is the area a member is responsible for and presents. The contribution lists the work a member has finished.
