@@ -13,12 +13,6 @@ function todayText() {
     return toDateText(new Date());
 }
 
-function dateTextDaysAgo(days) {
-    const date = new Date();
-    date.setDate(date.getDate() - days);
-    return toDateText(date);
-}
-
 function parseDateText(dateText) {
     const [year, month, day] = dateText.split('-').map(Number);
     return new Date(year, month - 1, day);

@@ -1,8 +1,9 @@
 // js/item-list.js
 // Feature 1: search, filter and sort the item listings without reloading the page.
 //
-// How it works: every time a control changes, showItems() takes all saved items,
-// keeps the ones that match, sorts them and draws their cards again.
+// How it works: the items are loaded from the server once. Every time a control
+// changes, showItems() takes all of them, keeps the ones that match, sorts them
+// and draws their cards again.
 
 const searchInput = document.getElementById('search');
 const categorySelect = document.getElementById('category-filter');
@@ -14,6 +15,7 @@ const resultCount = document.getElementById('result-count');
 const emptyState = document.getElementById('empty-state');
 const emptyMessage = document.getElementById('empty-message');
 
+let allItems = null;    // filled by openListings()
 let selectedStatus = 'all';
 
 // Lower case with single spaces, so "  Black   UMBRELLA" matches "black umbrella"
@@ -65,7 +67,9 @@ function updateChips(items) {
 }
 
 function showItems() {
-    const allItems = loadItems();
+    if (!allItems) {
+        return;     // still loading
+    }
     const matchingItems = allItems.filter(function (item) {
         return matchesSearch(item) && matchesDropdowns(item);
     });
@@ -82,6 +86,10 @@ function showItems() {
     emptyMessage.textContent = searchText
         ? 'No items match "' + searchText + '" with these filters.'
         : 'No items match these filters.';
+}
+
+function findItem(id) {
+    return allItems.find(function (item) { return item.id === id; });
 }
 
 function clearFilters() {
@@ -108,25 +116,17 @@ statusChips.forEach(function (chip) {
 });
 document.getElementById('clear-filters').addEventListener('click', clearFilters);
 
-document.getElementById('reset-demo').addEventListener('click', function () {
-    const undoReset = resetDemo();
-    showItems();
-    showToast('The listings are back to the sample items.', function () {
-        undoReset();
-        showItems();
-    });
-});
-
 // Pressing Enter in the search box must not reload the page
 document.getElementById('filters').addEventListener('submit', function (event) {
     event.preventDefault();
 });
 
-showItems();
-
-// After a report is submitted, items.html?new=ID points out the new item
-const newItem = findItem(new URLSearchParams(window.location.search).get('new'));
-if (newItem) {
+// After a report is sent, items.html?new=ID points out the new item
+function showNewItem() {
+    const newItem = findItem(new URLSearchParams(window.location.search).get('new'));
+    if (!newItem) {
+        return;
+    }
     const newCard = itemList.querySelector('[data-item-id="' + newItem.id + '"]');
     newCard.classList.add('item-card--new');
     newCard.scrollIntoView({ block: 'center' });
@@ -134,3 +134,12 @@ if (newItem) {
     // Remove ?new=ID from the address, so a reload doesn't repeat the message
     window.history.replaceState(null, '', 'items.html');
 }
+
+async function openListings() {
+    allItems = await loadItems();
+    showItems();
+    showNewItem();
+    openLinkedItem();
+}
+
+runWithMessage(openListings);

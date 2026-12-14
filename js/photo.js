@@ -1,7 +1,7 @@
 // js/photo.js
 // The optional photo on the Report Item form. A phone photo can be several
-// megabytes, but Local Storage holds only about 5 MB in total, so the photo is
-// drawn smaller on a canvas and saved as a compressed JPEG.
+// megabytes, so it is drawn smaller on a canvas and turned into a compressed
+// JPEG before it is sent. The server accepts up to 400 KB.
 
 const MAX_PHOTO_SIDE = 800;     // pixels
 const PHOTO_QUALITY = 0.7;      // 0 to 1

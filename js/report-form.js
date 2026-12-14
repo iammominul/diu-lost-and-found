@@ -1,8 +1,8 @@
 // js/report-form.js
 // Feature 2: add a reported item.
 //
-// The form is checked first (js/form-validation.js). Then the new item is saved
-// and the Item Listings page opens with the item highlighted.
+// The form is checked first (js/form-validation.js). Then the new item is sent to
+// the server and the Item Listings page opens with the item highlighted.
 
 const reportForm = document.getElementById('report-form');
 const dateInput = document.getElementById('date');
@@ -37,20 +37,17 @@ function showQuestions() {
 function createItemFromForm() {
     const fields = reportForm.elements;
     return {
-        id: 'item-' + Date.now(),
         type: getReportType(),
-        status: 'open',
         title: fields.title.value.trim(),
         category: fields.category.value,
         location: fields.location.value,
         date: fields.date.value,
         description: fields.description.value.trim(),
         photo: photoData,
-        isMine: true,
     };
 }
 
-function submitReport(event) {
+async function submitReport(event) {
     event.preventDefault();
     formMessage.hidden = true;
 
@@ -58,13 +55,16 @@ function submitReport(event) {
         return;
     }
 
-    const item = createItemFromForm();
-    if (addItem(item)) {
-        window.location.href = 'items.html?new=' + item.id;
-    } else {
-        formMessage.textContent = 'The report could not be saved because this browser\'s storage is full or turned off.'
-            + (photoData ? ' Try again without the photo.' : '');
+    submitButton.disabled = true;
+    try {
+        const newItem = await addItem(createItemFromForm());
+        window.location.href = 'items.html?new=' + newItem.id;
+    } catch (error) {
+        // Everything typed stays in the form, so it can be sent again
+        submitButton.disabled = false;
+        formMessage.textContent = error.message;
         formMessage.hidden = false;
+        showServerErrors(reportForm, error.fieldErrors);
     }
 }
 
@@ -84,3 +84,6 @@ reportForm.addEventListener('submit', submitReport);
 document.querySelectorAll('[name="type"]').forEach(function (choice) {
     choice.addEventListener('change', showQuestions);
 });
+
+// Coming back with the browser's Back button: the form can be used again
+window.addEventListener('pageshow', function () { submitButton.disabled = false; });

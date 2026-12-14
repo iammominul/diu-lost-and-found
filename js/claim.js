@@ -5,7 +5,8 @@
 //   anything else             a message that there is nothing to claim
 
 const claimForm = document.getElementById('claim-form');
-const studentIdInput = document.getElementById('student-id');
+const claimButton = claimForm.querySelector('[type="submit"]');
+const formMessage = document.getElementById('form-message');
 const pageAddress = new URLSearchParams(window.location.search);
 
 function showSection(id) {
@@ -18,58 +19,63 @@ function setText(id, text) {
     document.getElementById(id).textContent = text;
 }
 
-function showSlip(claim, item) {
-    setText('slip-number', claim.number);
+// slip holds the claim and, in slip.item, the facts about the item
+function showSlip(slip) {
+    const item = slip.item;
+    setText('slip-number', slip.number);
     setText('slip-item', item.title);
     setText('slip-category', CATEGORIES[item.category].label);
     setText('slip-found', LOCATIONS[item.location].label + ', ' + formatDate(item.date));
-    setText('slip-name', claim.name);
-    setText('slip-student-id', claim.studentId);
-    setText('slip-proof', claim.proof);
-    setText('slip-date', formatDate(claim.date));
+    setText('slip-name', slip.name);
+    setText('slip-student-id', slip.studentId);
+    setText('slip-proof', slip.proof);
+    setText('slip-date', formatDate(slip.date));
     showSection('slip-section');
 }
 
-function submitClaim(event, item) {
+async function submitClaim(event, item) {
     event.preventDefault();
+    formMessage.hidden = true;
     if (!checkForm(claimForm)) {
         return;
     }
 
-    const studentId = studentIdInput.value.trim();
-    const earlierClaim = findClaimByStudent(item.id, studentId);
-    if (earlierClaim) {
-        showFieldError(studentIdInput, 'This student ID already has claim slip ' + earlierClaim.number + ' for this item.');
-        studentIdInput.focus();
-        return;
-    }
-
     const claim = {
-        number: nextClaimNumber(),
         itemId: item.id,
-        name: document.getElementById('claimant-name').value.trim(),
-        studentId: studentId,
-        proof: document.getElementById('proof').value.trim(),
-        date: todayText(),
+        name: claimForm.elements.name.value.trim(),
+        studentId: claimForm.elements.studentId.value.trim(),
+        proof: claimForm.elements.proof.value.trim(),
     };
-    if (!addClaim(claim)) {
-        document.getElementById('form-message').hidden = false;
-        return;
-    }
 
-    // Change the address, so reloading the page shows the slip again
-    window.history.replaceState(null, '', 'claim.html?claim=' + claim.number);
-    showSlip(claim, item);
-    document.getElementById('slip-heading').focus();
+    claimButton.disabled = true;
+    try {
+        // The server adds the slip number and the date
+        const answer = await addClaim(claim);
+        const slip = { ...claim, ...answer, item: item };
+        if (saveSlip(slip)) {
+            // Change the address, so reloading the page shows the slip again
+            window.history.replaceState(null, '', 'claim.html?claim=' + slip.number);
+        }
+        showSlip(slip);
+        document.getElementById('slip-heading').focus();
+    } catch (error) {
+        claimButton.disabled = false;
+        formMessage.textContent = error.message;
+        formMessage.hidden = false;
+        showServerErrors(claimForm, error.fieldErrors);
+    }
 }
 
-function openPage() {
-    const claim = findClaim(pageAddress.get('claim'));
-    const item = findItem(claim ? claim.itemId : pageAddress.get('item'));
+async function openPage() {
+    const slip = findSlip(pageAddress.get('claim'));
+    if (slip) {
+        showSlip(slip);
+        return;
+    }
 
-    if (claim && item) {
-        showSlip(claim, item);
-    } else if (item && canBeClaimed(item)) {
+    const items = await loadItems();
+    const item = items.find(function (item) { return item.id === pageAddress.get('item'); });
+    if (item && canBeClaimed(item)) {
         document.getElementById('claim-item').replaceChildren(createItemCard(item));
         setUpValidation(claimForm);
         claimForm.addEventListener('submit', function (event) { submitClaim(event, item); });
@@ -80,4 +86,4 @@ function openPage() {
 }
 
 document.getElementById('print-slip').addEventListener('click', function () { window.print(); });
-openPage();
+runWithMessage(openPage);

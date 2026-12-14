@@ -13,8 +13,7 @@
     <script src="js/navbar.js" defer></script>
     <script src="js/campus-data.js" defer></script>
     <script src="js/dates.js" defer></script>
-    <script src="js/sample-data.js" defer></script>
-    <script src="js/storage.js" defer></script>
+    <script src="js/api.js" defer></script>
     <script src="js/form-validation.js" defer></script>
     <script src="js/photo.js" defer></script>
     <script src="js/report-form.js" defer></script>
@@ -117,7 +116,7 @@
 
                 <div class="field">
                     <label for="photo" class="field-label">Photo (optional)</label>
-                    <input id="photo" type="file" class="control" accept="image/*" aria-describedby="photo-hint photo-error">
+                    <input id="photo" name="photo" type="file" class="control" accept="image/*" aria-describedby="photo-hint photo-error">
                     <p id="photo-hint" class="field-hint">Don't show private details, such as the number on an ID card.</p>
                     <p id="photo-error" class="field-error" hidden></p>
                     <div id="photo-preview" class="photo-preview" hidden>
@@ -138,6 +137,7 @@
         <footer class="page-footer">
             <div>
                 <p>A project presented as part of Software Project III, Dept. of CSE, DIU.<br>This is a student project, not an official DIU service.</p>
+                <a href="admin.html">Admin</a>
             </div>
         </footer>
     </div>

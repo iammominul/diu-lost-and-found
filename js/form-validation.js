@@ -1,6 +1,7 @@
 // js/form-validation.js
 // Checks form fields and shows a clear message under each one.
-// Used by the Report Item and Claim Item forms.
+// Used by the Report Item, Claim Item and admin login forms. The server checks
+// the same rules again in backend/validation.php.
 //
 // Each field describes its own rules with HTML attributes:
 //   required, minlength, maxlength, pattern, max (dates)
@@ -69,13 +70,22 @@ function checkForm(form) {
     return wrongFields.length === 0;
 }
 
+// Shows the messages the server sent back, such as {title: 'Use at least 3 characters.'}
+function showServerErrors(form, fieldErrors) {
+    const wrongFields = getCheckedFields(form).filter(function (field) { return fieldErrors[field.name]; });
+    wrongFields.forEach(function (field) { showFieldError(field, fieldErrors[field.name]); });
+    if (wrongFields.length > 0) {
+        wrongFields[0].focus();
+    }
+}
+
 // A field is checked when the user leaves it. After a mistake it is checked on
 // every change, so the message disappears as soon as the problem is fixed.
 function setUpValidation(form) {
     getCheckedFields(form).forEach(function (field) {
         updateCounter(field);
         field.addEventListener('blur', function () {
-            if (field.value !== '') {
+            if (field.value !== '' && field.getAttribute('aria-invalid') !== 'true') {
                 checkField(field);
             }
         });

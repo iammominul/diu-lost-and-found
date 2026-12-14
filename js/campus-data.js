@@ -1,6 +1,7 @@
 // js/campus-data.js
 // Campus names used by every page. Change a place, a category or the desk here
-// and the forms, filters and cards all follow.
+// and the forms, filters and cards all follow. A new category or place also has
+// to be added to the list in backend/validation.php.
 
 const CATEGORIES = {
     'id-card': { label: 'ID card', icon: 'fa-id-card' },

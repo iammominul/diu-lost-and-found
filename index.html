@@ -13,8 +13,8 @@
     <script src="js/navbar.js" defer></script>
     <script src="js/campus-data.js" defer></script>
     <script src="js/dates.js" defer></script>
-    <script src="js/sample-data.js" defer></script>
-    <script src="js/storage.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/loading.js" defer></script>
     <script src="js/item-card.js" defer></script>
     <script src="js/home.js" defer></script>
 </head>
@@ -58,9 +58,9 @@
             <!-- The numbers are filled in by js/home.js -->
             <section aria-label="Items so far">
                 <dl class="counts">
-                    <div class="count count--lost"><dt>Still lost</dt><dd data-count="lost"></dd></div>
-                    <div class="count count--found"><dt>Waiting for an owner</dt><dd data-count="found"></dd></div>
-                    <div class="count count--returned"><dt>Returned</dt><dd data-count="returned"></dd></div>
+                    <div class="count count--lost"><dt>Still lost</dt><dd data-count="lost">&ndash;</dd></div>
+                    <div class="count count--found"><dt>Waiting for an owner</dt><dd data-count="found">&ndash;</dd></div>
+                    <div class="count count--returned"><dt>Returned</dt><dd data-count="returned">&ndash;</dd></div>
                 </dl>
             </section>
 
@@ -69,6 +69,7 @@
                     <h2 id="recent-heading">Newest reports</h2>
                     <a href="items.html">See all items</a>
                 </div>
+                <p id="load-message" class="load-message" role="status">Loading...</p>
                 <ul id="recent-items" class="item-grid item-grid--recent"></ul>
             </section>
 
@@ -102,6 +103,7 @@
         <footer class="page-footer">
             <div>
                 <p>A project presented as part of Software Project III, Dept. of CSE, DIU.<br>This is a student project, not an official DIU service.</p>
+                <a href="admin.html">Admin</a>
             </div>
         </footer>
     </div>

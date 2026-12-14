@@ -1,16 +1,9 @@
 // js/item-details.js
 // Opens one item in a dialog on the Item Listings page and shows what can be
-// done with it: claim it, hand it in, or mark it as returned (with Undo).
+// done with it: hand it in, or claim it.
 
 const detailsDialog = document.getElementById('item-details');
 const detailsActions = document.getElementById('details-actions');
-
-function createActionButton(text, action) {
-    const button = createElement('button', 'button button--primary', text);
-    button.type = 'button';
-    button.addEventListener('click', action);
-    return button;
-}
 
 function createActionLink(text, address, className) {
     const link = createElement('a', className, text);
@@ -18,42 +11,23 @@ function createActionLink(text, address, className) {
     return link;
 }
 
-function changeStatus(item, newStatus) {
-    const oldStatus = item.status;
-    setItemStatus(item.id, newStatus);
-    detailsDialog.close();
-    showItems();
-
-    const message = newStatus === 'returned' ? 'is marked as returned.' : 'is open again.';
-    showToast('"' + item.title + '" ' + message, function () {
-        setItemStatus(item.id, oldStatus);
-        showItems();
-    });
-}
-
-// The advice and buttons depend on the kind of item and on who reported it
+// The advice and buttons depend on the kind of item
 function showActions(item) {
     const advice = document.getElementById('details-advice');
     detailsActions.replaceChildren();
 
     if (item.status === 'returned') {
         advice.textContent = 'This item is back with its owner.';
-    } else if (item.isMine) {
-        advice.textContent = 'You reported this item.';
     } else if (item.type === 'lost') {
         advice.textContent = 'Found it? Hand it in at the ' + DESK.name + ', ' + DESK.place + '.';
     } else {
         advice.textContent = 'Is it yours? Get a claim slip, then collect it at the ' + DESK.name + ', ' + DESK.place + '.';
     }
 
-    if (item.isMine && item.status === 'open') {
-        detailsActions.append(createActionButton('Mark as returned', function () { changeStatus(item, 'returned'); }));
-    } else if (item.isMine) {
-        detailsActions.append(createActionButton('Open it again', function () { changeStatus(item, 'open'); }));
-    } else if (canBeClaimed(item)) {
-        const earlierClaim = findClaimByItem(item.id);
-        if (earlierClaim) {
-            detailsActions.append(createActionLink('View claim slip', 'claim.html?claim=' + earlierClaim.number, 'button'));
+    if (canBeClaimed(item)) {
+        const slip = findSlipByItem(item.id);
+        if (slip) {
+            detailsActions.append(createActionLink('View claim slip', 'claim.html?claim=' + slip.number, 'button'));
         }
         detailsActions.append(createActionLink('Claim this item', 'claim.html?item=' + item.id, 'button button--primary'));
     }
@@ -78,7 +52,7 @@ function openDetails(id) {
 }
 
 // One listener for every card. Ctrl+click still opens the item in a new tab.
-itemList.addEventListener('click', function (event) {
+document.getElementById('item-list').addEventListener('click', function (event) {
     const link = event.target.closest('a');
     if (link && !event.ctrlKey && !event.metaKey) {
         event.preventDefault();
@@ -95,9 +69,12 @@ detailsDialog.addEventListener('click', function (event) {
     }
 });
 
-// Cards on the Home page link here as items.html?item=ID
-const linkedItemId = new URLSearchParams(window.location.search).get('item');
-if (linkedItemId) {
-    openDetails(linkedItemId);
-    window.history.replaceState(null, '', 'items.html');
+// Cards on the Home page link here as items.html?item=ID. Called by
+// js/item-list.js when the items are loaded.
+function openLinkedItem() {
+    const linkedItemId = new URLSearchParams(window.location.search).get('item');
+    if (linkedItemId) {
+        openDetails(linkedItemId);
+        window.history.replaceState(null, '', 'items.html');
+    }
 }

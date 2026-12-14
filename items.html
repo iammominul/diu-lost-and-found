@@ -13,12 +13,12 @@
     <script src="js/navbar.js" defer></script>
     <script src="js/campus-data.js" defer></script>
     <script src="js/dates.js" defer></script>
-    <script src="js/sample-data.js" defer></script>
-    <script src="js/storage.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/loading.js" defer></script>
     <script src="js/toast.js" defer></script>
     <script src="js/item-card.js" defer></script>
-    <script src="js/item-list.js" defer></script>
     <script src="js/item-details.js" defer></script>
+    <script src="js/item-list.js" defer></script>
 </head>
 <body>
     <a href="#main" class="skip-link">Skip to content</a>
@@ -81,6 +81,8 @@
 
             <p id="result-count" class="result-count" aria-live="polite"></p>
 
+            <p id="load-message" class="load-message" role="status">Loading...</p>
+
             <!-- Cards are added here by js/item-list.js -->
             <ul id="item-list" class="item-grid"></ul>
 
@@ -89,8 +91,6 @@
                 <p id="empty-message"></p>
                 <button id="clear-filters" type="button" class="link-button">Clear search and filters</button>
             </div>
-
-            <p class="demo-reset">Your reports are kept in this browser. <button id="reset-demo" type="button" class="link-button">Reset to the sample items</button></p>
 
             <!-- One item in detail, filled in by js/item-details.js -->
             <dialog id="item-details" class="details" aria-labelledby="details-title">
@@ -116,6 +116,7 @@
         <footer class="page-footer">
             <div>
                 <p>A project presented as part of Software Project III, Dept. of CSE, DIU.<br>This is a student project, not an official DIU service.</p>
+                <a href="admin.html">Admin</a>
             </div>
         </footer>
     </div>

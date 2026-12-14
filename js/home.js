@@ -4,8 +4,8 @@
 
 const RECENT_ITEM_COUNT = 4;
 
-function showHome() {
-    const items = loadItems();
+async function showHome() {
+    const items = await loadItems();
 
     document.querySelectorAll('[data-count]').forEach(function (counter) {
         counter.textContent = countByStatus(items, counter.dataset.count);
@@ -18,4 +18,4 @@ function showHome() {
     document.getElementById('recent-items').replaceChildren(...recentItems.map(createItemCard));
 }
 
-showHome();
+runWithMessage(showHome);

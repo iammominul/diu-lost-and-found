@@ -386,6 +386,12 @@ button {
     background: var(--color-primary-dark);
 }
 
+/* While a form is being sent */
+.button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
 .link-button {
     padding: 0.25rem 0;
     border: 0;
@@ -453,6 +459,11 @@ button {
     font-size: 0.8125rem;
     font-variant-numeric: tabular-nums;
     text-align: center;
+}
+
+/* No number yet while the items are loading */
+.chip-count:empty {
+    display: none;
 }
 
 .chip[aria-pressed="true"] {
@@ -856,6 +867,7 @@ textarea.control {
 
 .toast button {
     min-height: 2.75rem;
+    flex-shrink: 0;
     margin: -0.5rem -0.75rem -0.5rem 0;
     padding: 0 0.75rem;
     border: 0;
@@ -873,6 +885,18 @@ textarea.control {
         opacity: 0;
         transform: translateY(0.5rem);
     }
+}
+
+/* Shown while a page waits for the server, or when that failed */
+.load-message {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem 1rem;
+    color: var(--color-muted);
+    text-align: center;
 }
 
 /* The item that was just reported */
@@ -1115,12 +1139,6 @@ textarea.control {
 
 .facts dt {
     color: var(--color-muted);
-}
-
-.demo-reset {
-    margin-top: 2rem;
-    color: var(--color-muted);
-    font-size: 0.875rem;
 }
 
 /* ---------- 12 Claim form and slip ---------- */

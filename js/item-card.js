@@ -1,5 +1,5 @@
 // js/item-card.js
-// Builds the card for one item. Used on the Home and Item Listings pages.
+// Builds the card for one item. Used on the Home, Item Listings and Claim Item pages.
 // Text typed by people is added with textContent, so it can never run as code.
 
 const STATUS_BADGES = {
