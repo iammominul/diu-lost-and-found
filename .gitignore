@@ -1,0 +1,10 @@
+# Secrets and local settings
+.env
+.env.local
+.vercel
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
