@@ -55,13 +55,13 @@ async function submitReport(event) {
         return;
     }
 
-    submitButton.disabled = true;
+    setSending(submitButton, true);
     try {
         const newItem = await addItem(createItemFromForm());
         window.location.href = 'items.html?new=' + newItem.id;
     } catch (error) {
         // Everything typed stays in the form, so it can be sent again
-        submitButton.disabled = false;
+        setSending(submitButton, false);
         formMessage.textContent = error.message;
         formMessage.hidden = false;
         showServerErrors(reportForm, error.fieldErrors);
@@ -86,4 +86,4 @@ document.querySelectorAll('[name="type"]').forEach(function (choice) {
 });
 
 // Coming back with the browser's Back button: the form can be used again
-window.addEventListener('pageshow', function () { submitButton.disabled = false; });
+window.addEventListener('pageshow', function () { setSending(submitButton, false); });

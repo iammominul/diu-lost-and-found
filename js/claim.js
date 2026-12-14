@@ -59,7 +59,7 @@ async function submitClaim(event, item) {
         proof: claimForm.elements.proof.value.trim(),
     };
 
-    claimButton.disabled = true;
+    setSending(claimButton, true);
     try {
         // The server adds the slip number and the date
         const answer = await addClaim(claim);
@@ -71,7 +71,7 @@ async function submitClaim(event, item) {
         showSlip(slip);
         document.getElementById('slip-heading').focus();
     } catch (error) {
-        claimButton.disabled = false;
+        setSending(claimButton, false);
         formMessage.textContent = error.message;
         formMessage.hidden = false;
         showServerErrors(claimForm, error.fieldErrors);

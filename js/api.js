@@ -25,12 +25,18 @@ async function askServer(method, address, data) {
     }
 
     let response;
-    let answer;
     try {
         response = await fetch(address, options);
-        answer = await response.json();
     } catch (error) {
         throw new RequestError('The server could not be reached. Check your internet connection and try again.');
+    }
+
+    let answer;
+    try {
+        answer = await response.json();
+    } catch (error) {
+        // Not JSON: the server itself has a problem
+        throw new RequestError('The server has a problem. Please try again in a moment.', response.status);
     }
     if (!response.ok) {
         throw new RequestError(answer.error, response.status, answer.fieldErrors);

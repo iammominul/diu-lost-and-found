@@ -13,7 +13,7 @@ async function submitLogin(event) {
         return;
     }
 
-    loginButton.disabled = true;
+    setSending(loginButton, true);
     try {
         await logIn(loginForm.elements.username.value.trim(), loginForm.elements.password.value);
         rememberAdmin(true);
@@ -24,7 +24,7 @@ async function submitLogin(event) {
         loginForm.elements.password.value = '';
         loginForm.elements.password.focus();
     }
-    loginButton.disabled = false;
+    setSending(loginButton, false);
 }
 
 setUpValidation(loginForm);

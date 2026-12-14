@@ -70,6 +70,17 @@ function checkForm(form) {
     return wrongFields.length === 0;
 }
 
+// While a form is being sent, its button can't be pressed and says so
+function setSending(button, isSending) {
+    if (isSending) {
+        button.dataset.label = button.textContent;
+        button.textContent = 'Sending...';
+    } else if (button.dataset.label) {
+        button.textContent = button.dataset.label;
+    }
+    button.disabled = isSending;
+}
+
 // Shows the messages the server sent back, such as {title: 'Use at least 3 characters.'}
 function showServerErrors(form, fieldErrors) {
     const wrongFields = getCheckedFields(form).filter(function (field) { return fieldErrors[field.name]; });
@@ -84,8 +95,11 @@ function showServerErrors(form, fieldErrors) {
 function setUpValidation(form) {
     getCheckedFields(form).forEach(function (field) {
         updateCounter(field);
-        field.addEventListener('blur', function () {
-            if (field.value !== '' && field.getAttribute('aria-invalid') !== 'true') {
+        field.addEventListener('blur', function (event) {
+            // Leaving the field to press Submit: the whole form is checked then. A
+            // message shown now would move the button away from under the mouse.
+            const isSubmitting = event.relatedTarget && event.relatedTarget.type === 'submit';
+            if (!isSubmitting && field.value !== '' && field.getAttribute('aria-invalid') !== 'true') {
                 checkField(field);
             }
         });

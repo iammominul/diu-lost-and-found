@@ -36,6 +36,7 @@ function createItemPicture(item) {
     const picture = createElement('div', 'item-picture');
     if (item.photo) {
         const image = document.createElement('img');
+        image.loading = 'lazy';     // only when it comes near the screen
         image.src = item.photo;
         image.alt = '';
         picture.append(image);

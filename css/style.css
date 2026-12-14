@@ -887,6 +887,11 @@ textarea.control {
     gap: 0.75rem;
 }
 
+/* Wide enough for "Sending...", so nothing moves while a form is sent */
+.form-actions .button--primary {
+    min-width: 9rem;
+}
+
 @media (min-width: 640px) {
     .panel {
         padding: 1.75rem;
