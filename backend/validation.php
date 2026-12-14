@@ -114,7 +114,7 @@ function check_claim(array $input): array
 
     $errors = [
         'name' => find_length_error($claim['name'], 3, 60),
-        'studentId' => $claim['studentId'] ? null : 'Enter the ID as on your card, like 000-00-00000 or 000-000000-0000000.',
+        'studentId' => $claim['studentId'] ? null : 'This is not a complete student ID. Check the numbers on your card.',
         'proof' => find_length_error($claim['proof'], 10, 200),
     ];
     return [$claim, array_filter($errors)];

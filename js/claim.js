@@ -21,6 +21,15 @@ function setText(id, text) {
     document.getElementById(id).textContent = text;
 }
 
+// The item next to the form. It is not a link here, because leaving the page
+// would lose what is typed. The description can ask the owner for a detail.
+function showItem(item) {
+    const card = createItemCard(item, 'h2');
+    card.querySelector('.item-title a').replaceWith(item.title);
+    card.querySelector('.item-body').append(createElement('p', 'item-description', item.description));
+    document.getElementById('claim-item').replaceChildren(card);
+}
+
 // slip holds the claim and, in slip.item, the facts about the item
 function showSlip(slip) {
     const item = slip.item;
@@ -78,7 +87,7 @@ async function openPage() {
     const items = await loadItems();
     const item = items.find(function (item) { return item.id === pageAddress.get('item'); });
     if (item && canBeClaimed(item)) {
-        document.getElementById('claim-item').replaceChildren(createItemCard(item));
+        showItem(item);
         setUpValidation(claimForm);
         claimForm.addEventListener('submit', function (event) { submitClaim(event, item); });
         showSection('claim-section');

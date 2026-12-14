@@ -555,7 +555,7 @@ button {
     transition: box-shadow 150ms ease, border-color 150ms ease;
 }
 
-.item-card:hover {
+.item-card:has(a):hover {
     border-color: #9dbcad;
     box-shadow: var(--shadow-raised);
 }
@@ -620,6 +620,13 @@ button {
     gap: 0.5rem;
     color: var(--color-muted);
     font-size: 0.875rem;
+}
+
+/* Only on the claim page */
+.item-description {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
 }
 
 .item-fact i {

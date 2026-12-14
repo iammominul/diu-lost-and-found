@@ -64,14 +64,16 @@
                         <div class="field">
                             <label for="claimant-name" class="field-label">Your name</label>
                             <input id="claimant-name" name="name" type="text" class="control" required minlength="3" maxlength="60" autocomplete="name"
-                                   aria-describedby="claimant-name-error" data-required-message="Enter your name as it is on your ID card.">
+                                   aria-describedby="claimant-name-hint claimant-name-error" data-required-message="Enter your name.">
+                            <p id="claimant-name-hint" class="field-hint">As it is on your ID card.</p>
                             <p id="claimant-name-error" class="field-error" hidden></p>
                         </div>
                         <div class="field">
                             <label for="student-id" class="field-label">Student ID</label>
                             <input id="student-id" name="studentId" type="text" class="control" required pattern="[0-9]{3}-?[0-9]{2}-?[0-9]{4,5}|[0-9]{3}-?[0-9]{6}-?[0-9]{7}" maxlength="18" autocomplete="off"
-                                   aria-describedby="student-id-error" data-required-message="Enter your student ID."
-                                   data-pattern-message="Enter the ID as on your card, like 000-00-00000 or 000-000000-0000000.">
+                                   aria-describedby="student-id-hint student-id-error" data-required-message="Enter your student ID."
+                                   data-pattern-message="This is not a complete student ID. Check the numbers on your card.">
+                            <p id="student-id-hint" class="field-hint">Like 000-00-00000 or 000-000000-0000000.</p>
                             <p id="student-id-error" class="field-error" hidden></p>
                         </div>
                         <div class="field">
