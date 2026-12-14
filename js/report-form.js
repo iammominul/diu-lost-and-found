@@ -45,7 +45,7 @@ function createItemFromForm() {
         location: fields.location.value,
         date: fields.date.value,
         description: fields.description.value.trim(),
-        photo: '',
+        photo: photoData,
         isMine: true,
     };
 }
@@ -62,7 +62,8 @@ function submitReport(event) {
     if (addItem(item)) {
         window.location.href = 'items.html?new=' + item.id;
     } else {
-        formMessage.textContent = 'The report could not be saved because this browser\'s storage is full or turned off.';
+        formMessage.textContent = 'The report could not be saved because this browser\'s storage is full or turned off.'
+            + (photoData ? ' Try again without the photo.' : '');
         formMessage.hidden = false;
     }
 }
