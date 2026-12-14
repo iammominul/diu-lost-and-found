@@ -308,6 +308,11 @@ button {
     padding-block: 1.5rem 3rem;
 }
 
+/* Forms and the claim slip are easier to read when they are not too wide */
+.narrow {
+    max-width: 46rem;
+}
+
 .page-header {
     display: flex;
     flex-wrap: wrap;
@@ -1268,8 +1273,13 @@ textarea.control {
     gap: 1rem;
 }
 
+/* The title gets the focus when the slip is ready, so screen readers read it.
+   It is not a control, so it needs no ring. */
+#slip-heading:focus {
+    outline: none;
+}
+
 .slip {
-    max-width: 40rem;
     padding: 1.25rem;
     border: 1px solid var(--color-muted);
     border-radius: var(--radius);
@@ -1307,6 +1317,7 @@ textarea.control {
 
 .slip-back {
     margin-top: 1rem;
+    color: var(--color-muted);
 }
 
 @media (min-width: 768px) {

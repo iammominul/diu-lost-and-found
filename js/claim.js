@@ -41,6 +41,7 @@ function showSlip(slip) {
     setText('slip-student-id', slip.studentId);
     setText('slip-proof', slip.proof);
     setText('slip-date', formatDate(slip.date));
+    document.title = 'Claim slip ' + slip.number + ' | DIU Lost and Found';
     showSection('slip-section');
 }
 
