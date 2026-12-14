@@ -1394,8 +1394,16 @@ input[type="file"]::file-selector-button {
 }
 
 .admin-search {
-    max-width: 28rem;
+    display: grid;
+    gap: 0.75rem;
+    max-width: 40rem;
     margin-bottom: 1.25rem;
+}
+
+@media (min-width: 640px) {
+    .admin-search {
+        grid-template-columns: minmax(0, 1fr) 11rem;
+    }
 }
 
 .button--small {

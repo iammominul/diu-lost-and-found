@@ -4,6 +4,7 @@
 // checks the login again for every request, so this page only shows the buttons.
 
 const searchInput = document.getElementById('search');
+const statusFilter = document.getElementById('status-filter');
 const viewButtons = Array.from(document.querySelectorAll('[data-view]'));
 const emptyMessage = document.getElementById('empty-message');
 const deleteDialog = document.getElementById('delete-dialog');
@@ -20,6 +21,14 @@ function matchesSearch(rowTexts) {
     return searchInput.value.toLowerCase().trim().split(/\s+/).every(function (word) {
         return rowText.includes(word);
     });
+}
+
+// "Hidden" lists every hidden report, whatever its status is
+function matchesStatus(item) {
+    if (statusFilter.value === 'hidden') {
+        return item.isHidden;
+    }
+    return statusFilter.value === 'all' || getDisplayStatus(item) === statusFilter.value;
 }
 
 function matchesReport(item) {
@@ -143,6 +152,7 @@ function showView(view) {
 
 function clearSearch() {
     searchInput.value = '';
+    statusFilter.value = 'all';
     showTables();
     searchInput.focus();
 }
@@ -151,6 +161,11 @@ function clearSearch() {
 // student ID typed in the wrong table is still found
 function showEmptyMessage(otherCount) {
     const searchText = searchInput.value.trim();
+    if (!searchText && selectedView === 'reports' && statusFilter.value !== 'all') {
+        fillState(emptyMessage, 'fa-magnifying-glass', 'No reports with this status', 'Choose another status, or look at all reports.',
+            createStateButton('Show all reports', clearSearch));
+        return;
+    }
     if (!searchText) {
         fillState(emptyMessage, 'fa-box-open', 'No ' + selectedView + ' yet', 'New ones appear here by themselves.');
         return;
@@ -172,7 +187,7 @@ function showEmptyMessage(otherCount) {
 
 function showTables() {
     const focusedId = document.activeElement.id;
-    const items = allItems.filter(matchesReport);
+    const items = allItems.filter(function (item) { return matchesStatus(item) && matchesReport(item); });
     const claims = allClaims.filter(matchesClaim);
     const rowCount = selectedView === 'reports' ? items.length : claims.length;
 
@@ -182,6 +197,7 @@ function showTables() {
     document.getElementById('claims-table').hidden = selectedView !== 'claims' || rowCount === 0;
 
     const searchLabel = selectedView === 'reports' ? 'Search reports' : 'Search slip, item, name or student ID';
+    statusFilter.hidden = selectedView !== 'reports';
     searchInput.placeholder = searchLabel;
     searchInput.setAttribute('aria-label', searchLabel);
 
@@ -273,6 +289,7 @@ deleteDialog.addEventListener('close', async function () {
 });
 
 searchInput.addEventListener('input', showTables);
+statusFilter.addEventListener('change', showTables);
 viewButtons.forEach(function (button) {
     button.addEventListener('click', function () { showView(button.dataset.view); });
 });

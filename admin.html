@@ -68,6 +68,13 @@
                         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
                         <input id="search" type="search" class="control" placeholder="Search reports" aria-label="Search reports" autocomplete="off">
                     </div>
+                    <select id="status-filter" class="control" aria-label="Show reports by status">
+                        <option value="all">All reports</option>
+                        <option value="lost">Lost</option>
+                        <option value="found">Found</option>
+                        <option value="returned">Returned</option>
+                        <option value="hidden">Hidden</option>
+                    </select>
                 </form>
 
                 <table id="reports-table" class="admin-table">
