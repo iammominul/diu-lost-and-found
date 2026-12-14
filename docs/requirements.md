@@ -15,16 +15,16 @@ DIU Lost and Found is a browser-based portal for Daffodil International Universi
 
 | No. | The system shall... | Screen |
 |---|---|---|
-| FR1 | show the number of lost, found and returned items, and the newest reports | Home |
+| FR1 | show the number of lost, found and returned items, each linked to its listings, and the newest reports | Home |
 | FR2 | list every reported item with its category, location, date and status | Item Listings |
 | FR3 | search items by text and filter them by status, category and location, without reloading the page | Item Listings |
 | FR4 | sort items by date or title | Item Listings |
 | FR5 | let a user report a lost or found item, with an optional photo | Report Item |
 | FR6 | check every form field and explain each mistake next to the field | Report Item, Claim Item |
-| FR7 | let an owner claim a found item and print a claim slip for the desk | Claim Item |
+| FR7 | let an owner claim a found item, print a claim slip for the desk and open it again in the same browser | Claim Item |
 | FR8 | keep reports and claims in a shared database, so every visitor sees the same items | All |
 | FR9 | let the admin log in and out | Admin login |
-| FR10 | show the admin all reports and claims, with search | Admin |
+| FR10 | show the admin all reports and claims, with search and a status filter for reports | Admin |
 | FR11 | let the admin mark an item as returned or hide it, and undo both | Admin |
 | FR12 | let the admin delete a report and its claims | Admin |
 

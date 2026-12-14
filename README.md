@@ -16,7 +16,7 @@ Course project for CSE316 Software Project III, Department of CSE, DIU. This is 
 - **Report a lost or found item** with a form that explains every mistake next to the field. New items appear in everyone's listings straight away.
 - **Optional photo**, made smaller in the browser before it is sent. Items without a photo show a category icon.
 - **Claim slip** for found items, ready to print and take to the desk with your ID card.
-- **Admin page** behind a login: see all claims, mark items as returned, hide or delete reports.
+- **Admin page** behind a login: see all claims, find reports by text or status, mark items as returned, hide or delete reports.
 - **Phone, tablet and desktop layouts**, with a slide-in menu on small screens.
 
 ## Screens
