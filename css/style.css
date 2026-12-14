@@ -1104,10 +1104,10 @@ textarea.control {
 
 /* ---------- 11 Item details ---------- */
 .details {
-    width: min(34rem, calc(100vw - 2rem));
+    width: min(28rem, calc(100vw - 2rem));
     max-height: calc(100dvh - 2rem);
     padding: 0;
-    overflow: auto;
+    overflow: hidden;
     border: 0;
     border-radius: var(--radius);
     color: inherit;
@@ -1118,9 +1118,17 @@ textarea.control {
     background: rgba(10, 28, 20, 0.6);
 }
 
+/* Only the text scrolls, so the close button and the actions stay in view */
+.details-content {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 2rem);
+}
+
+/* The picture gets smaller on low screens, such as a small laptop */
 .details .item-picture,
 .details .item-picture img {
-    height: 13rem;
+    height: clamp(5rem, 100dvh - 29rem, 13.5rem);
 }
 
 .details-close {
@@ -1137,9 +1145,21 @@ textarea.control {
 
 .details-body {
     display: grid;
+    flex: 1;
     gap: 1rem;
+    min-height: 0;
     padding: 1.25rem;
+    overflow: auto;
     overflow-wrap: anywhere;
+}
+
+.details-actions {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.details-actions:empty {
+    display: none;
 }
 
 .facts {
@@ -1148,7 +1168,7 @@ textarea.control {
 
 .facts > div {
     display: grid;
-    grid-template-columns: 7.5rem minmax(0, 1fr);
+    grid-template-columns: minmax(6rem, 7.5rem) minmax(0, 1fr);
     gap: 0.75rem;
     padding: 0.5rem 0;
     border-top: 1px solid var(--color-border);
@@ -1370,7 +1390,9 @@ input[type="file"]::file-selector-button {
 .confirm form {
     display: grid;
     gap: 1rem;
+    max-height: calc(100dvh - 2rem);
     padding: 1.25rem;
+    overflow: auto;
     overflow-wrap: anywhere;
 }
 
