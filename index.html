@@ -47,23 +47,21 @@
             <section class="hero">
                 <div class="hero-text">
                     <h1>Lost something on campus?</h1>
-                    <p>Report it, see what others have handed in, and collect it from the lost and found desk at Daffodil Smart City.</p>
+                    <p>See what others have handed in, report what you lost, and collect it from the lost and found desk at Daffodil Smart City.</p>
                     <div class="hero-actions">
-                        <a href="report.html" class="button button--light"><i class="fa-solid fa-plus" aria-hidden="true"></i>Report an item</a>
-                        <a href="items.html" class="button button--outline"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Browse items</a>
+                        <a href="items.html" class="button button--light"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Browse items</a>
+                        <a href="report.html" class="button button--outline"><i class="fa-solid fa-plus" aria-hidden="true"></i>Report an item</a>
                     </div>
                 </div>
                 <img src="assets/img/lost-and-found-box.svg" alt="A box with a lost umbrella, a water bottle and an ID card" width="480" height="380">
             </section>
 
-            <!-- The numbers are filled in by js/home.js -->
-            <section aria-label="Items so far">
-                <dl class="counts">
-                    <div class="count count--lost"><dt>Still lost</dt><dd data-count="lost">&ndash;</dd></div>
-                    <div class="count count--found"><dt>Waiting for an owner</dt><dd data-count="found">&ndash;</dd></div>
-                    <div class="count count--returned"><dt>Returned</dt><dd data-count="returned">&ndash;</dd></div>
-                </dl>
-            </section>
+            <!-- The numbers are filled in by js/home.js. Each one opens the listings with that filter. -->
+            <ul class="counts" aria-label="Items so far">
+                <li><a href="items.html?status=lost" class="count count--lost"><span class="count-number" data-count="lost">&ndash;</span> Still lost</a></li>
+                <li><a href="items.html?status=found" class="count count--found"><span class="count-number" data-count="found">&ndash;</span> Waiting for an owner</a></li>
+                <li><a href="items.html?status=returned" class="count count--returned"><span class="count-number" data-count="returned">&ndash;</span> Returned</a></li>
+            </ul>
 
             <section class="section" aria-labelledby="recent-heading">
                 <div class="section-header">
@@ -80,12 +78,12 @@
                 <h2 id="steps-heading">How it works</h2>
                 <ol class="steps">
                     <li class="panel">
-                        <h3>Report</h3>
-                        <p>Say what you lost or found, where and when. Add a photo if you have one.</p>
-                    </li>
-                    <li class="panel">
                         <h3>Search</h3>
                         <p>Look through the listings by name, category or place to find a match.</p>
+                    </li>
+                    <li class="panel">
+                        <h3>Report</h3>
+                        <p>Not there yet? Say what you lost, where and when. Add a photo if you have one.</p>
                     </li>
                     <li class="panel">
                         <h3>Collect</h3>
@@ -100,6 +98,7 @@
                     <h2 id="desk-heading">Where to hand in and collect items</h2>
                     <p><strong data-desk="name"></strong>, <span data-desk="place"></span></p>
                 </div>
+                <a href="report.html?type=found" class="button">Report a found item</a>
             </section>
         </main>
 

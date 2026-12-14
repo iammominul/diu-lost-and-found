@@ -1030,21 +1030,26 @@ textarea.control {
 .counts {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.75rem;
+    gap: 1rem;
     margin-top: 1rem;
 }
 
-/* The number is shown above its label, but read out after it */
 .count {
     display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
+    flex-direction: column;
+    height: 100%;
     padding: 0.875rem;
+    border: 1px solid transparent;
     border-radius: var(--radius);
     font-size: 0.875rem;
+    text-decoration: none;
 }
 
-.count dd {
+.count:hover {
+    border-color: currentColor;
+}
+
+.count-number {
     font-family: 'Poppins', system-ui, sans-serif;
     font-size: 1.75rem;
     font-weight: 700;
@@ -1114,9 +1119,15 @@ textarea.control {
 
 .desk {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 1.25rem;
-    margin-top: 1rem;
+    gap: 1rem 1.25rem;
+    margin-top: 2.5rem;
+}
+
+/* The text takes the space that is left; the button moves below it on phones */
+.desk > div {
+    flex: 1 1 14rem;
 }
 
 .desk > i {
@@ -1148,7 +1159,7 @@ textarea.control {
         font-size: 1rem;
     }
 
-    .count dd {
+    .count-number {
         font-size: 2.25rem;
     }
 

@@ -148,8 +148,17 @@ function showNewItem() {
     window.history.replaceState(null, '', 'items.html');
 }
 
+// The numbers on the Home page link here as items.html?status=lost
+function useLinkedStatus() {
+    const linkedStatus = new URLSearchParams(window.location.search).get('status');
+    if (statusChips.some(function (chip) { return chip.dataset.status === linkedStatus; })) {
+        selectedStatus = linkedStatus;
+    }
+}
+
 async function openListings() {
     allItems = await loadItems();
+    useLinkedStatus();
     showItems();
     showNewItem();
     openLinkedItem();

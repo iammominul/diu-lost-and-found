@@ -46,7 +46,9 @@ function openDetails(id) {
     document.getElementById('details-description').textContent = item.description;
     document.getElementById('details-category').textContent = CATEGORIES[item.category].label;
     document.getElementById('details-location').textContent = LOCATIONS[item.location].label;
-    document.getElementById('details-date').textContent = formatDate(item.date) + ' (' + describeDaysAgo(item.date).toLowerCase() + ')';
+    const date = formatDate(item.date);
+    const daysAgo = describeDaysAgo(item.date);
+    document.getElementById('details-date').textContent = daysAgo === date ? date : date + ' (' + daysAgo.toLowerCase() + ')';
     showActions(item);
     detailsDialog.showModal();
 }

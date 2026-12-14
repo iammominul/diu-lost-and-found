@@ -18,11 +18,14 @@ function parseDateText(dateText) {
     return new Date(year, month - 1, day);
 }
 
-// "Today", "Yesterday" or "5 days ago"
+// "Today", "Yesterday" or "5 days ago". After a month the date says more.
 function describeDaysAgo(dateText) {
     const days = Math.round((parseDateText(todayText()) - parseDateText(dateText)) / DAY_IN_MS);
     if (days <= 0) {
         return 'Today';
+    }
+    if (days > 30) {
+        return formatDate(dateText);
     }
     return days === 1 ? 'Yesterday' : days + ' days ago';
 }
