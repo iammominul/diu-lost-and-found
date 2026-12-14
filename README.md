@@ -1,6 +1,8 @@
 # DIU Lost and Found
 
-A campus lost and found portal for Daffodil International University. Report an item you lost or found, search what others have reported, and print a claim slip to collect a found item from the lost and found desk.
+A campus lost and found portal for Daffodil International University. Report an item you lost or found, search what others have reported, and print a claim slip to collect a found item from the lost and found desk. An admin manages the reports.
+
+**Live site:** https://sp3.mominulislam.com
 
 Course project for CSE316 Software Project III, Department of CSE, DIU. This is a student project, not an official DIU service.
 
@@ -9,10 +11,10 @@ Course project for CSE316 Software Project III, Department of CSE, DIU. This is 
 ## Features
 
 - **Search, filter and sort** the listings without reloading the page: by text, status, category and location. The number on each status button updates as you type.
-- **Report a lost or found item** with a form that explains every mistake next to the field. New items appear in the listings straight away.
-- **Optional photo**, made smaller in the browser before it is saved. Items without a photo show a category icon.
-- **Mark as returned** for items you reported, with Undo.
+- **Report a lost or found item** with a form that explains every mistake next to the field. New items appear in everyone's listings straight away.
+- **Optional photo**, made smaller in the browser before it is sent. Items without a photo show a category icon.
 - **Claim slip** for found items, ready to print and take to the desk with your ID card.
+- **Admin page** behind a login: see all claims, mark items as returned, hide or delete reports.
 - **Phone, tablet and desktop layouts**, with a slide-in menu on small screens.
 
 ## Screens
@@ -23,57 +25,95 @@ Course project for CSE316 Software Project III, Department of CSE, DIU. This is 
 | Item Listings | `items.html` | All items, with search, filters and details |
 | Report Item | `report.html` | Form for a lost or found item |
 | Claim Item | `claim.html` | Claim form and printable slip |
+| Admin | `admin.html`, `admin-login.html` | Reports and claims, for the admin only |
 
 | Item Listings | Report Item | Phone |
 |---|---|---|
 | ![Item Listings](docs/screenshots/listings-desktop.png) | ![Report Item](docs/screenshots/report-desktop.png) | ![Item Listings on a phone](docs/screenshots/listings-phone.png) |
+
+![Admin page](docs/screenshots/admin-desktop.png)
 
 ## Technologies
 
 - HTML5
 - CSS3: grid, flexbox, custom properties and media queries
 - JavaScript, without any framework
-- Browser Local Storage for saving reports and claims
+- PHP 8 for the server, without any framework
+- PostgreSQL database on Neon
+- Vercel for the live site
 - Poppins and Roboto fonts and Font Awesome icons, included in `assets/`
 
 ## How to run
 
-No installation, server or internet connection is needed.
+The live site needs only a browser. To run the project on your own Windows computer:
 
-1. Download or clone this repository.
-2. Open `index.html` in Chrome or Edge.
+1. Install [XAMPP](https://www.apachefriends.org) in `C:\xampp`. Only its PHP is used, so nothing has to be started.
+2. Put the file `.env` in the project folder. It holds the address of the database and is not in this repository because it contains a password. Group members have a copy. To use your own database instead, see below.
+3. Double-click `start.bat`. It opens http://localhost:8000.
 
-While editing the code, the Live Server extension for VS Code is handy: right-click `index.html` and choose **Open with Live Server**. The page then reloads after every change.
+On your own computer the admin login is `admin` with the password `admin12345`. This login does not exist on the live site, which has its own database.
 
-The first visit starts with 14 sample items. To go back to them later, use **Reset to the sample items** at the bottom of the Item Listings page.
+### With your own PostgreSQL database
+
+1. Copy `.env.example` to `.env` and fill in the address of an empty database and any long random text as `HASH_KEY`.
+2. Create the tables with the 14 sample items, then an admin:
+
+   ```
+   C:\xampp\php\php.exe -d extension=pdo_pgsql database/setup.php
+   C:\xampp\php\php.exe -d extension=pdo_pgsql database/create-admin.php
+   ```
+
+### Without internet
+
+The version tagged `static-version` has no server: it keeps the reports in the browser and opens with a double-click on `index.html`. It has no admin page.
 
 ## Project structure
 
 ```
-index.html, items.html, report.html, claim.html
+index.html, items.html, report.html, claim.html, admin-login.html, admin.html
 css/
   style.css             theme, layout and components
   print.css             the claim slip on paper
 js/
   campus-data.js        categories, campus places and the desk
-  sample-data.js        items shown on the first visit
-  storage.js            reads and writes Local Storage
+  api.js                all requests to the server
   item-list.js          search, filters and sorting
-  item-details.js       details dialog, Mark as returned and Undo
-  report-form.js        adds a reported item
+  item-details.js       details dialog
+  report-form.js        sends a reported item
   form-validation.js    checks the form fields
   photo.js              shrinks the optional photo
   claim.js              claim form and slip
-  home.js, item-card.js, dates.js, toast.js, navbar.js
+  admin.js, admin-login.js
+  home.js, item-card.js, loading.js, dates.js, toast.js, navbar.js
+api/                    addresses the pages call; they answer with JSON
+  items.php             list items, add a report
+  photo.php             one photo
+  claims.php            add a claim
+  session.php           log in and out
+  admin-items.php       change or delete items (admin only)
+  admin-claims.php      list claims (admin only)
+backend/                shared PHP: database, login, checks, limits
+database/               tables, sample items and setup scripts
 assets/                 pictures, fonts and icons
 docs/                   requirements, architecture diagram, wireframes, screenshots
+start.bat               runs the site on your own computer
 ```
 
 See [Requirements and design](docs/requirements.md) for the functional requirements, the [architecture diagram](docs/architecture.svg) and the [wireframes](docs/wireframes.svg).
 
+## Security
+
+- The server checks every value again, because checks in the browser can be skipped.
+- SQL commands use prepared statements, and text from people is shown as plain text, so neither can run as code.
+- Passwords are stored as hashes. The login cookie can't be read by JavaScript or used by other websites.
+- Only the admin can see claims. Listings never show names or contact details.
+- One network can send 20 reports and 20 claims an hour, and try 10 wrong passwords in 15 minutes.
+
 ## Limitations
 
-Reports are saved only in the browser that made them, so other people and devices don't see them. There are no user accounts. Sharing reports across the campus would need a server and a database.
+- Reports appear without being checked first. A wrong one stays visible until the admin hides it.
+- People who report an item can't change it later. They have to ask the desk.
+- A claim slip can be opened again only in the browser that made it.
 
 ## Group members
 
