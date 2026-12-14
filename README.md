@@ -82,3 +82,5 @@ Reports are saved only in the browser that made them, so other people and device
 | Mominul Islam | 192-15-13156 | To be added |
 | Md Abu Saim Sakib Afridi | 201-15-3355 | To be added |
 | Md. Mayen | 024-222000-5101525 | To be added |
+| Maidul Islam Moni | 201-15-14136 | To be added |
+| Mst. Sweety Akter | 221-15-4833 | To be added |
