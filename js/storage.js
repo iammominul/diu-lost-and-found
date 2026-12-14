@@ -52,3 +52,18 @@ function getDisplayStatus(item) {
 function countByStatus(items, status) {
     return items.filter(function (item) { return getDisplayStatus(item) === status; }).length;
 }
+
+function setItemStatus(id, status) {
+    const items = loadItems();
+    items.find(function (item) { return item.id === id; }).status = status;
+    return writeList(ITEMS_KEY, items);
+}
+
+// Goes back to the sample items. Returns a function that undoes it.
+function resetDemo() {
+    const savedItems = loadItems();
+    writeList(ITEMS_KEY, createSampleItems());
+    return function () {
+        writeList(ITEMS_KEY, savedItems);
+    };
+}

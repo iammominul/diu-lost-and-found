@@ -18,6 +18,7 @@
     <script src="js/toast.js" defer></script>
     <script src="js/item-card.js" defer></script>
     <script src="js/item-list.js" defer></script>
+    <script src="js/item-details.js" defer></script>
 </head>
 <body>
     <a href="#main" class="skip-link">Skip to content</a>
@@ -88,6 +89,28 @@
                 <p id="empty-message"></p>
                 <button id="clear-filters" type="button" class="link-button">Clear search and filters</button>
             </div>
+
+            <p class="demo-reset">Your reports are kept in this browser. <button id="reset-demo" type="button" class="link-button">Reset to the sample items</button></p>
+
+            <!-- One item in detail, filled in by js/item-details.js -->
+            <dialog id="item-details" class="details" aria-labelledby="details-title">
+                <div class="details-content">
+                    <button id="details-close" type="button" class="icon-button details-close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                    <div id="details-picture"></div>
+                    <div class="details-body">
+                        <div id="details-badge"></div>
+                        <h2 id="details-title"></h2>
+                        <p id="details-description"></p>
+                        <dl class="facts">
+                            <div><dt>Category</dt><dd id="details-category"></dd></div>
+                            <div><dt>Place</dt><dd id="details-location"></dd></div>
+                            <div><dt>Date</dt><dd id="details-date"></dd></div>
+                        </dl>
+                        <p id="details-advice" class="note"></p>
+                        <div id="details-actions" class="form-actions"></div>
+                    </div>
+                </div>
+            </dialog>
         </main>
 
         <footer class="page-footer">

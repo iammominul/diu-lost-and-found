@@ -108,6 +108,15 @@ statusChips.forEach(function (chip) {
 });
 document.getElementById('clear-filters').addEventListener('click', clearFilters);
 
+document.getElementById('reset-demo').addEventListener('click', function () {
+    const undoReset = resetDemo();
+    showItems();
+    showToast('The listings are back to the sample items.', function () {
+        undoReset();
+        showItems();
+    });
+});
+
 // Pressing Enter in the search box must not reload the page
 document.getElementById('filters').addEventListener('submit', function (event) {
     event.preventDefault();

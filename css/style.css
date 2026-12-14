@@ -2,7 +2,7 @@
    DIU Lost and Found - styles for every page
    1 Theme   2 Base   3 Layout   4 Buttons   5 Form fields
    6 Filters   7 Item cards   8 Forms   9 Messages
-   10 Home page
+   10 Home page   11 Item details
    ========================================================================== */
 
 /* ---------- 1 Theme ---------- */
@@ -1015,6 +1015,68 @@ textarea.control {
     .steps {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+}
+
+/* ---------- 11 Item details ---------- */
+.details {
+    width: min(34rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    border-radius: var(--radius);
+    color: inherit;
+    box-shadow: var(--shadow-raised);
+}
+
+.details::backdrop {
+    background: rgba(10, 28, 20, 0.6);
+}
+
+.details .item-picture,
+.details .item-picture img {
+    height: 13rem;
+}
+
+.details-close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
+}
+
+.details-close:hover {
+    background: #eef3f0;
+}
+
+.details-body {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+.facts {
+    display: grid;
+}
+
+.facts > div {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.facts dt {
+    color: var(--color-muted);
+}
+
+.demo-reset {
+    margin-top: 2rem;
+    color: var(--color-muted);
+    font-size: 0.875rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
