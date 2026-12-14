@@ -1,4 +1,6 @@
-# Only the website itself is deployed: no documents and no hidden files
+# Not needed on the live site: documents, database scripts and hidden files
 README.md
 docs
+database
+start.bat
 .*
