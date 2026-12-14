@@ -3,7 +3,7 @@
    1 Theme   2 Base   3 Layout   4 Buttons   5 Form fields
    6 Filters   7 Item cards   8 Forms   9 Messages
    10 Home page   11 Item details   12 Claim form and slip
-   13 Photo on the report form
+   13 Photo on the report form   14 Admin pages
    ========================================================================== */
 
 /* ---------- 1 Theme ---------- */
@@ -1229,6 +1229,187 @@ input[type="file"]::file-selector-button {
     height: 6rem;
     border-radius: var(--radius-small);
     object-fit: cover;
+}
+
+/* ---------- 14 Admin pages ---------- */
+.login {
+    max-width: 26rem;
+    margin-inline: auto;
+}
+
+.admin-search {
+    max-width: 28rem;
+    margin-bottom: 1.25rem;
+}
+
+.button--small {
+    min-height: 2.5rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+}
+
+.button--danger {
+    border-color: #e3aaa6;
+    color: var(--color-danger);
+}
+
+.button--danger:hover {
+    background: var(--color-danger-soft);
+}
+
+.badges,
+.row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.badge--hidden {
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+}
+
+.report-summary {
+    display: flex;
+    gap: 0.875rem;
+}
+
+.report-summary .item-picture,
+.report-summary .item-picture img {
+    flex-shrink: 0;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: var(--radius-small);
+    font-size: 1.5rem;
+}
+
+.report-text {
+    display: grid;
+    justify-items: start;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.cell-note {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+}
+
+/* Phones and tablets: every row is a card, with the label above each value */
+.admin-table,
+.admin-table tbody {
+    display: block;
+}
+
+.admin-table thead {
+    display: none;
+}
+
+.admin-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem;
+    margin-bottom: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    overflow-wrap: anywhere;
+}
+
+.admin-table td {
+    display: block;
+    padding: 0;
+}
+
+.admin-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.125rem;
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+}
+
+.admin-table td[data-label="Report"],
+.admin-table td[data-label="Owner's detail"],
+.admin-table td[data-label="Actions"] {
+    grid-column: 1 / -1;
+}
+
+/* The report and the buttons explain themselves */
+.admin-table td[data-label="Report"]::before,
+.admin-table td[data-label="Actions"]::before {
+    display: none;
+}
+
+.confirm {
+    width: min(26rem, calc(100vw - 2rem));
+}
+
+.confirm form {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+/* Desktop: a normal table */
+@media (min-width: 1024px) {
+    .admin-table {
+        display: table;
+        width: 100%;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        border-spacing: 0;
+        background: var(--color-surface);
+    }
+
+    .admin-table thead {
+        display: table-header-group;
+    }
+
+    .admin-table tbody {
+        display: table-row-group;
+    }
+
+    .admin-table tr {
+        display: table-row;
+        background: none;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        display: table-cell;
+        padding: 0.875rem 1rem;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    .admin-table th {
+        color: var(--color-muted);
+        font-size: 0.875rem;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .admin-table td {
+        border-top: 1px solid var(--color-border);
+    }
+
+    .admin-table td::before {
+        display: none;
+    }
+
+    .admin-table .row-actions {
+        min-width: 10rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .admin-table .row-actions {
+        flex-wrap: nowrap;
+        white-space: nowrap;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
