@@ -309,9 +309,12 @@ button {
     font-size: 0.875rem;
 }
 
+/* Two sentences side by side, or below each other when the screen is too narrow */
 .page-footer > div {
-    display: grid;
-    gap: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
     padding-block: 1.25rem;
 }
 
@@ -350,13 +353,6 @@ button {
     .page-main,
     .page-footer > div {
         padding-inline: 2rem;
-    }
-
-    .page-footer > div {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1.5rem;
     }
 }
 
