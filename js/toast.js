@@ -15,14 +15,23 @@ function hideToast() {
     toastRegion.replaceChildren();
 }
 
+// Something went wrong
+function showErrorToast(message) {
+    showToast(message, null, 'fa-triangle-exclamation');
+}
+
 // undoAction is a function to run when Undo is pressed. Leave it out for no button.
-function showToast(message, undoAction) {
+function showToast(message, undoAction, iconName) {
     const toast = document.createElement('div');
     toast.className = 'toast';
 
+    const icon = document.createElement('i');
+    icon.className = 'fa-solid ' + (iconName || 'fa-circle-check');
+    icon.setAttribute('aria-hidden', 'true');
+
     const text = document.createElement('span');
     text.textContent = message;
-    toast.append(text);
+    toast.append(icon, text);
 
     if (undoAction) {
         const undoButton = document.createElement('button');

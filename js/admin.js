@@ -12,6 +12,7 @@ let allItems = [];
 let allClaims = [];
 let selectedView = 'reports';
 let itemToDelete = null;
+let isSaving = false;   // one change at a time
 
 // Every word typed must appear somewhere in the row
 function matchesSearch(rowTexts) {
@@ -52,18 +53,20 @@ function createCell(label, ...content) {
     return cell;
 }
 
-// The id lets the same button get the focus back after the table is drawn again
-function createButton(id, text, className, action) {
+// The id lets the same button get the focus back after the table is drawn again.
+// Screen readers also hear which item the button belongs to.
+function createButton(id, text, title, className, action) {
     const button = createElement('button', 'button button--small ' + className, text);
     button.type = 'button';
     button.id = id;
+    button.setAttribute('aria-label', text + ': ' + title);
     button.addEventListener('click', action);
     return button;
 }
 
 function createStatusButton(idStart, itemId, title, status) {
     const isReturned = status === 'returned';
-    return createButton(idStart + itemId, isReturned ? 'Open again' : 'Mark as returned', '', function () {
+    return createButton(idStart + itemId, isReturned ? 'Open again' : 'Mark as returned', title, 'button--status', function () {
         saveChange(
             itemId,
             { status: isReturned ? 'open' : 'returned' },
@@ -71,6 +74,21 @@ function createStatusButton(idStart, itemId, title, status) {
             '"' + title + '" ' + (isReturned ? 'is open again.' : 'is marked as returned.')
         );
     });
+}
+
+// The number of claims opens the claims for this item
+function createClaimCount(item) {
+    if (item.claimCount === 0) {
+        return '0';
+    }
+    const button = createElement('button', 'link-button', String(item.claimCount));
+    button.type = 'button';
+    button.setAttribute('aria-label', item.claimCount + ' claims: ' + item.title);
+    button.addEventListener('click', function () {
+        searchInput.value = item.title;
+        showView('claims');
+    });
+    return button;
 }
 
 function createReportRow(item) {
@@ -84,7 +102,7 @@ function createReportRow(item) {
     const report = createElement('div', 'report-summary');
     report.append(createItemPicture(item), text);
 
-    const hideButton = createButton('hide-' + item.id, item.isHidden ? 'Show' : 'Hide', '', function () {
+    const hideButton = createButton('hide-' + item.id, item.isHidden ? 'Show' : 'Hide', item.title, 'button--hide', function () {
         saveChange(
             item.id,
             { isHidden: !item.isHidden },
@@ -92,7 +110,7 @@ function createReportRow(item) {
             '"' + item.title + '" ' + (item.isHidden ? 'is visible again.' : 'is hidden from visitors.')
         );
     });
-    const deleteButton = createButton('delete-' + item.id, 'Delete', 'button--danger', function () { askToDelete(item); });
+    const deleteButton = createButton('delete-' + item.id, 'Delete', item.title, 'button--danger', function () { askToDelete(item); });
     const actions = createElement('div', 'row-actions');
     actions.append(createStatusButton('status-', item.id, item.title, item.status), hideButton, deleteButton);
 
@@ -100,7 +118,7 @@ function createReportRow(item) {
     row.append(
         createCell('Report', report),
         createCell('Place and date', LOCATIONS[item.location].label, createElement('p', 'cell-note', formatDate(item.date))),
-        createCell('Claims', String(item.claimCount)),
+        createCell('Claims', createClaimCount(item)),
         createCell('Actions', actions)
     );
     return row;
@@ -163,6 +181,10 @@ function showTables() {
     document.getElementById('reports-table').hidden = selectedView !== 'reports' || rowCount === 0;
     document.getElementById('claims-table').hidden = selectedView !== 'claims' || rowCount === 0;
 
+    const searchLabel = selectedView === 'reports' ? 'Search reports' : 'Search slip, item, name or student ID';
+    searchInput.placeholder = searchLabel;
+    searchInput.setAttribute('aria-label', searchLabel);
+
     viewButtons.forEach(function (button) {
         const count = button.dataset.view === 'reports' ? items.length : claims.length;
         button.querySelector('.chip-count').textContent = count;
@@ -203,22 +225,34 @@ async function loadTables() {
 
 // Sends one change, then shows the new state. undoChange brings the old state back.
 async function saveChange(id, change, undoChange, message) {
+    if (isSaving) {
+        return;
+    }
+    isSaving = true;
+    const row = document.activeElement.closest('tr');
+    if (row) {
+        row.setAttribute('aria-busy', 'true');
+    }
     try {
         await changeItem(id, change);
         await loadTables();
         showToast(message, undoChange && function () { saveChange(id, undoChange, null, 'The change was undone.'); });
     } catch (error) {
         leaveIfLoggedOut(error);
-        showToast(error.message);
+        showErrorToast(error.message);
+        if (row) {
+            row.removeAttribute('aria-busy');
+        }
     }
+    isSaving = false;
 }
 
 function askToDelete(item) {
     itemToDelete = item;
     document.getElementById('delete-title').textContent = 'Delete "' + item.title + '"?';
-    document.getElementById('delete-text').textContent = item.claimCount > 0
-        ? 'The report and its claims (' + item.claimCount + ') will be gone for good.'
-        : 'The report will be gone for good.';
+    const claims = item.claimCount === 1 ? '1 claim' : item.claimCount + ' claims';
+    document.getElementById('delete-text').textContent = 'This deletes the report'
+        + (item.claimCount > 0 ? ' and ' + claims : '') + '. You can\'t undo this.';
     deleteDialog.returnValue = '';
     deleteDialog.showModal();
 }
@@ -234,7 +268,7 @@ deleteDialog.addEventListener('close', async function () {
         showToast('"' + itemToDelete.title + '" was deleted.');
     } catch (error) {
         leaveIfLoggedOut(error);
-        showToast(error.message);
+        showErrorToast(error.message);
     }
 });
 
@@ -250,7 +284,7 @@ document.getElementById('log-out').addEventListener('click', async function () {
         rememberAdmin(false);
         window.location.replace('admin-login.html');
     } catch (error) {
-        showToast(error.message);
+        showErrorToast(error.message);
     }
 });
 

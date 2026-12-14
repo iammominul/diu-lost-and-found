@@ -36,7 +36,7 @@ function showActions(item) {
 function openDetails(id) {
     const item = findItem(id);
     if (!item) {
-        showToast('That item is no longer in the listings.');
+        showErrorToast('That item is no longer in the listings.');
         return;
     }
 
