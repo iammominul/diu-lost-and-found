@@ -1,6 +1,7 @@
 /* ==========================================================================
    DIU Lost and Found - styles for every page
-   1 Theme   2 Base   3 Layout   4 Buttons
+   1 Theme   2 Base   3 Layout   4 Buttons   5 Form fields
+   6 Filters   7 Item cards
    ========================================================================== */
 
 /* ---------- 1 Theme ---------- */
@@ -391,6 +392,260 @@ button {
     font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 3px;
+}
+
+/* ---------- 5 Form fields ---------- */
+.control {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #84928b;
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+}
+
+.control:hover {
+    border-color: var(--color-text);
+}
+
+.control:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px #a9d3bf;
+}
+
+.control::placeholder {
+    color: var(--color-muted);
+}
+
+/* ---------- 6 Filters ---------- */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+.chip:hover {
+    border-color: var(--color-muted);
+}
+
+.chip-count {
+    min-width: 1.5rem;
+    padding: 0 0.375rem;
+    border-radius: 999px;
+    background: var(--color-returned-soft);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.chip[aria-pressed="true"] {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: #ffffff;
+}
+
+.chip[aria-pressed="true"] .chip-count {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.search-field {
+    position: relative;
+    grid-column: 1 / -1;
+}
+
+.search-field i {
+    position: absolute;
+    top: 50%;
+    left: 0.875rem;
+    color: var(--color-muted);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.search-field .control {
+    padding-left: 2.5rem;
+}
+
+.sort-field {
+    grid-column: 1 / -1;
+}
+
+.result-count {
+    margin: 1rem 0;
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+}
+
+.empty-state {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    padding: 3rem 1rem;
+    border: 1px dashed #84928b;
+    border-radius: var(--radius);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.empty-state > i {
+    color: var(--color-muted);
+    font-size: 1.75rem;
+}
+
+@media (min-width: 640px) {
+    .filters {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .sort-field {
+        grid-column: auto;
+    }
+}
+
+@media (min-width: 1200px) {
+    .filters {
+        grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
+    }
+
+    .search-field {
+        grid-column: auto;
+    }
+}
+
+/* ---------- 7 Item cards ---------- */
+/* As many columns as fit, each at least 15rem wide */
+.item-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+    gap: 1rem;
+}
+
+.item-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    transition: box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.item-card:hover {
+    border-color: #9dbcad;
+    box-shadow: var(--shadow-raised);
+}
+
+.item-picture {
+    display: grid;
+    place-items: center;
+    height: 10rem;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-size: 3rem;
+}
+
+.item-picture img {
+    width: 100%;
+    height: 10rem;
+    object-fit: cover;
+}
+
+.item-body {
+    display: grid;
+    justify-items: start;
+    gap: 0.375rem;
+    padding: 1rem;
+}
+
+.item-title {
+    margin: 0.25rem 0;
+    overflow-wrap: anywhere;
+}
+
+.item-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.item-title a:hover {
+    text-decoration: underline;
+}
+
+/* The title link covers the whole card, so a tap anywhere opens the item */
+.item-title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+}
+
+.item-title a:focus-visible {
+    outline: none;
+}
+
+.item-title a:focus-visible::after {
+    outline: 3px solid var(--color-primary);
+    outline-offset: -3px;
+}
+
+.item-fact {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+}
+
+.item-fact i {
+    width: 0.875rem;
+    text-align: center;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.125rem 0.625rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.badge--lost {
+    background: var(--color-lost-soft);
+    color: var(--color-lost);
+}
+
+.badge--found {
+    background: var(--color-found-soft);
+    color: var(--color-found);
+}
+
+.badge--returned {
+    background: var(--color-returned-soft);
+    color: var(--color-returned);
 }
 
 @media (prefers-reduced-motion: reduce) {

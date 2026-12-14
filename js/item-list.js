@@ -1,0 +1,116 @@
+// js/item-list.js
+// Feature 1: search, filter and sort the item listings without reloading the page.
+//
+// How it works: every time a control changes, showItems() takes all saved items,
+// keeps the ones that match, sorts them and draws their cards again.
+
+const searchInput = document.getElementById('search');
+const categorySelect = document.getElementById('category-filter');
+const locationSelect = document.getElementById('location-filter');
+const sortSelect = document.getElementById('sort');
+const statusChips = Array.from(document.querySelectorAll('.chip'));
+const itemList = document.getElementById('item-list');
+const resultCount = document.getElementById('result-count');
+const emptyState = document.getElementById('empty-state');
+const emptyMessage = document.getElementById('empty-message');
+
+let selectedStatus = 'all';
+
+// Lower case with single spaces, so "  Black   UMBRELLA" matches "black umbrella"
+function normalize(text) {
+    return text.toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+// Every word typed must appear somewhere in the item, in any order
+function matchesSearch(item) {
+    const itemText = normalize([
+        item.title,
+        item.description,
+        CATEGORIES[item.category].label,
+        LOCATIONS[item.location].label,
+    ].join(' '));
+    return normalize(searchInput.value).split(' ').every(function (word) {
+        return itemText.includes(word);
+    });
+}
+
+function matchesDropdowns(item) {
+    return (categorySelect.value === 'all' || item.category === categorySelect.value)
+        && (locationSelect.value === 'all' || item.location === locationSelect.value);
+}
+
+function matchesStatus(item, status) {
+    return status === 'all' || getDisplayStatus(item) === status;
+}
+
+function sortItems(items) {
+    return items.slice().sort(function (a, b) {
+        if (sortSelect.value === 'title') {
+            return a.title.localeCompare(b.title);
+        }
+        // "YYYY-MM-DD" text sorts correctly as plain text
+        const oldestFirst = a.date.localeCompare(b.date);
+        return sortSelect.value === 'oldest' ? oldestFirst : -oldestFirst;
+    });
+}
+
+// The number on each chip is how many items that chip would list
+function updateChips(items) {
+    statusChips.forEach(function (chip) {
+        const status = chip.dataset.status;
+        const count = items.filter(function (item) { return matchesStatus(item, status); }).length;
+        chip.querySelector('.chip-count').textContent = count;
+        chip.setAttribute('aria-pressed', String(status === selectedStatus));
+    });
+}
+
+function showItems() {
+    const allItems = loadItems();
+    const matchingItems = allItems.filter(function (item) {
+        return matchesSearch(item) && matchesDropdowns(item);
+    });
+    const visibleItems = sortItems(matchingItems.filter(function (item) {
+        return matchesStatus(item, selectedStatus);
+    }));
+
+    itemList.replaceChildren(...visibleItems.map(createItemCard));
+    updateChips(matchingItems);
+
+    const searchText = searchInput.value.trim();
+    resultCount.textContent = 'Showing ' + visibleItems.length + ' of ' + allItems.length + ' items';
+    emptyState.hidden = visibleItems.length > 0;
+    emptyMessage.textContent = searchText
+        ? 'No items match "' + searchText + '" with these filters.'
+        : 'No items match these filters.';
+}
+
+function clearFilters() {
+    searchInput.value = '';
+    categorySelect.value = 'all';
+    locationSelect.value = 'all';
+    selectedStatus = 'all';
+    showItems();
+    searchInput.focus();
+}
+
+fillSelect(categorySelect, CATEGORIES);
+fillSelect(locationSelect, LOCATIONS);
+
+searchInput.addEventListener('input', showItems);
+[categorySelect, locationSelect, sortSelect].forEach(function (select) {
+    select.addEventListener('change', showItems);
+});
+statusChips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+        selectedStatus = chip.dataset.status;
+        showItems();
+    });
+});
+document.getElementById('clear-filters').addEventListener('click', clearFilters);
+
+// Pressing Enter in the search box must not reload the page
+document.getElementById('filters').addEventListener('submit', function (event) {
+    event.preventDefault();
+});
+
+showItems();
