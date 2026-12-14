@@ -142,7 +142,14 @@ function showNewItem() {
     }
     const newCard = itemList.querySelector('[data-item-id="' + newItem.id + '"]');
     newCard.classList.add('item-card--new');
-    newCard.scrollIntoView({ block: 'center' });
+    if (newItem.type === 'found') {
+        // Stays on the page, because handing the item in is the next step
+        const handInNote = document.getElementById('hand-in-note');
+        handInNote.hidden = false;
+        handInNote.scrollIntoView({ block: 'center' });
+    } else {
+        newCard.scrollIntoView({ block: 'center' });
+    }
     showToast('"' + newItem.title + '" was added to the listings.');
     // Remove ?new=ID from the address, so a reload doesn't repeat the message
     window.history.replaceState(null, '', 'items.html');

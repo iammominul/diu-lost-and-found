@@ -54,6 +54,12 @@
                 <a href="report.html" class="button button--primary"><i class="fa-solid fa-plus" aria-hidden="true"></i>Report an item</a>
             </header>
 
+            <!-- Shown after reporting a found item (js/item-list.js) -->
+            <p id="hand-in-note" class="note hand-in-note" hidden>
+                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                <span><strong>Thank you for reporting it.</strong> Now hand the item in at the <strong data-desk="name"></strong>, <span data-desk="place"></span>. The owner collects it there.</span>
+            </p>
+
             <!-- Filters, search and sorting (js/item-list.js) -->
             <div class="chips" role="group" aria-label="Show items by status">
                 <button type="button" class="chip" data-status="all" aria-pressed="true">All <span class="chip-count"></span></button>

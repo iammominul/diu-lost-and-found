@@ -876,6 +876,10 @@ textarea.control {
     font-size: 0.9375rem;
 }
 
+.hand-in-note {
+    margin-bottom: 1.5rem;
+}
+
 .note--error {
     background: var(--color-danger-soft);
     color: var(--color-danger);
