@@ -96,6 +96,11 @@ a {
     text-underline-offset: 3px;
 }
 
+::selection {
+    background: var(--color-accent);
+    color: var(--color-text);
+}
+
 button, input, select, textarea {
     font: inherit;
     color: inherit;
@@ -373,7 +378,7 @@ button {
     gap: 0.5rem;
     min-height: 2.75rem;
     padding: 0.5rem 1.125rem;
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-control);
     border-radius: var(--radius-small);
     background: var(--color-surface);
     color: var(--color-text);
@@ -416,7 +421,7 @@ button {
 /* ---------- 5 Form fields ---------- */
 .control {
     width: 100%;
-    min-height: 2.75rem;
+    height: 2.75rem;
     padding: 0.5rem 0.75rem;
     border: 1px solid var(--color-control);
     border-radius: var(--radius-small);
@@ -428,13 +433,26 @@ button {
 }
 
 .control:focus {
-    outline: none;
     border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px #a9d3bf;
+}
+
+.control:focus-visible {
+    outline-offset: 1px;
 }
 
 .control::placeholder {
     color: var(--color-muted);
+}
+
+/* The same arrow in every browser, and the text lines up with the other fields */
+select.control {
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231c2b24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 0.75rem;
+    text-overflow: ellipsis;
+    appearance: none;
 }
 
 /* ---------- 6 Filters ---------- */
@@ -451,7 +469,7 @@ button {
     gap: 0.5rem;
     min-height: 2.75rem;
     padding: 0 0.875rem;
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-control);
     border-radius: 999px;
     background: var(--color-surface);
     font-size: 0.9375rem;
@@ -459,7 +477,7 @@ button {
 }
 
 .chip:hover {
-    border-color: var(--color-muted);
+    border-color: var(--color-text);
 }
 
 .chip-count {
@@ -725,6 +743,10 @@ button {
     justify-content: space-between;
 }
 
+.label-row .field-hint {
+    margin-top: 0;
+}
+
 .field-label {
     display: block;
     margin-bottom: 0.375rem;
@@ -750,12 +772,13 @@ button {
     border-color: var(--color-danger);
 }
 
-.control[aria-invalid="true"]:focus {
-    box-shadow: 0 0 0 3px #f6c5c1;
+.control[aria-invalid="true"]:focus-visible {
+    outline-color: var(--color-danger);
 }
 
 textarea.control {
     display: block;
+    height: auto;
     resize: vertical;
 }
 
@@ -797,6 +820,16 @@ textarea.control {
     color: var(--color-text);
     font-size: 0.9375rem;
     font-weight: 500;
+}
+
+/* The focus ring goes around the whole choice */
+.choice:has(:focus-visible) {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.choice input:focus-visible {
+    outline: none;
 }
 
 .choice:has(:checked) {
@@ -934,8 +967,8 @@ textarea.control {
 
 /* The item that was just reported */
 .item-card--new {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px #a9d3bf;
+    outline: 3px solid var(--color-primary);
+    outline-offset: -1px;
 }
 
 /* ---------- 10 Home page ---------- */
@@ -1256,7 +1289,7 @@ textarea.control {
 
 /* ---------- 13 Photo on the report form ---------- */
 input[type="file"].control {
-    padding: 0.4375rem;
+    padding: 0.3125rem;
 }
 
 input[type="file"]::file-selector-button {
@@ -1307,7 +1340,7 @@ input[type="file"]::file-selector-button {
 }
 
 .button--danger {
-    border-color: #e3aaa6;
+    border-color: #cf7d77;
     color: var(--color-danger);
 }
 
@@ -1480,5 +1513,14 @@ input[type="file"]::file-selector-button {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+}
+
+/* Windows high contrast replaces the colours, so the chosen button needs a frame */
+@media (forced-colors: active) {
+    .sidebar-nav a[aria-current="page"],
+    .chip[aria-pressed="true"],
+    .choice:has(:checked) {
+        outline: 3px solid Highlight;
     }
 }
