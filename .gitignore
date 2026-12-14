@@ -1,6 +1,7 @@
 # Secrets and local settings
 .env
-.env.local
+.env.*
+!.env.example
 .vercel
 
 # Editor and system files
