@@ -121,10 +121,12 @@ See [Requirements and design](docs/requirements.md) for the functional requireme
 
 ## Group members
 
-| Name | Student ID | Presents in the viva | Contribution |
+| Name | Student ID | Role | Contribution |
 |---|---|---|---|
-| Mominul Islam | 192-15-13156 | Architecture, PHP API, database, admin login and security, deployment, search and filters | To be added |
-| Md Abu Saim Sakib Afridi | 201-15-3355 | Home page and responsive layout | To be added |
-| Md. Mayen | 024-222000-5101525 | Report form and its checks | To be added |
-| Maidul Islam Moni | 201-15-14136 | Optional photo and item details | To be added |
-| Mst. Sweety Akter | 221-15-4833 | Claim form and printable slip | To be added |
+| Mominul Islam | 192-15-13156 | Architecture, DevOps, server (PHP API), database design | To be added |
+| Md Abu Saim Sakib Afridi | 201-15-3355 | UI design, responsive layout | To be added |
+| Md. Mayen | 024-222000-5101525 | UX, forms and their messages | To be added |
+| Maidul Islam Moni | 201-15-14136 | Testing on phones, tablets and browsers | To be added |
+| Mst. Sweety Akter | 221-15-4833 | Debugging, claim form and printable slip | To be added |
+
+The role is the area a member is responsible for and presents. The contribution lists the work a member has finished.
