@@ -52,11 +52,12 @@ function createFact(iconName, text) {
     return fact;
 }
 
-function createItemCard(item) {
+// headingTag is the heading level that fits the page, such as 'h2'
+function createItemCard(item, headingTag) {
     const card = createElement('li', 'item-card');
     card.dataset.itemId = item.id;
 
-    const title = createElement('h3', 'item-title');
+    const title = createElement(headingTag, 'item-title');
     const link = createElement('a', '', item.title);
     link.href = 'items.html?item=' + encodeURIComponent(item.id);
     title.append(link);

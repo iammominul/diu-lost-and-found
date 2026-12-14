@@ -76,7 +76,7 @@ function showItems() {
         return matchesStatus(item, selectedStatus);
     }));
 
-    itemList.replaceChildren(...visibleItems.map(createItemCard));
+    itemList.replaceChildren(...visibleItems.map(function (item) { return createItemCard(item, 'h2'); }));
     updateChips(matchingItems);
 
     resultCount.textContent = 'Showing ' + visibleItems.length + ' of ' + allItems.length + ' items';
