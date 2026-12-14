@@ -1237,6 +1237,10 @@ input[type="file"]::file-selector-button {
     margin-inline: auto;
 }
 
+.demo-login {
+    margin-top: 1rem;
+}
+
 .admin-search {
     max-width: 28rem;
     margin-bottom: 1.25rem;

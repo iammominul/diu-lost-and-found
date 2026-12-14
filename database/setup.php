@@ -1,6 +1,7 @@
 <?php
 // database/setup.php
-// Creates the tables and, when there are no items yet, adds the sample items.
+// Creates the tables and the admin login and, when there are no items yet, adds
+// the sample items.
 // Run it once for a new database. Running it again changes nothing.
 //
 //   C:\xampp\php\php.exe -d extension=pdo_pgsql database/setup.php
@@ -21,6 +22,13 @@ require_once __DIR__ . '/../backend/db.php';
 
 db()->exec(file_get_contents(__DIR__ . '/schema.sql'));
 echo "The tables are ready.\n";
+
+// The login shown on the login page, for presenting the project. For real use,
+// change the password with create-admin.php and remove the note from admin-login.html.
+run_query(
+    'INSERT INTO admins (username, password_hash) VALUES (?, ?) ON CONFLICT (username) DO NOTHING',
+    ['admin', password_hash('test12345', PASSWORD_DEFAULT)]
+);
 
 if (run_query('SELECT COUNT(*) FROM items')->fetchColumn() > 0) {
     echo "There are items already, so no sample items were added.\n";

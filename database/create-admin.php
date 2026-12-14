@@ -28,9 +28,9 @@ if (!preg_match('/^[A-Za-z0-9]{3,30}$/', $username)) {
     exit("Use 3 to 30 letters or digits for the username. Nothing was changed.\n");
 }
 
-$password = ask('Password (at least 10 characters): ');
-if (strlen($password) < 10 || strlen($password) > 72) {
-    exit("Use 10 to 72 characters for the password. Nothing was changed.\n");
+$password = ask('Password (at least 8 characters): ');
+if (strlen($password) < 8 || strlen($password) > 72) {
+    exit("Use 8 to 72 characters for the password. Nothing was changed.\n");
 }
 
 // Only a hash is saved. The password itself can't be read back from it.
