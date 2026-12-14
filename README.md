@@ -121,12 +121,12 @@ See [Requirements and design](docs/requirements.md) for the functional requireme
 
 ## Group members
 
-| Name | Student ID | Role | Contribution |
-|---|---|---|---|
-| Mominul Islam | 192-15-13156 | Architecture, DevOps, server (PHP API), database design | To be added |
-| Md Abu Saim Sakib Afridi | 201-15-3355 | UI design, responsive layout | To be added |
-| Md. Mayen | 024-222000-5101525 | UX, forms and their messages | To be added |
-| Maidul Islam Moni | 201-15-14136 | Testing on phones, tablets and browsers | To be added |
-| Mst. Sweety Akter | 221-15-4833 | Debugging, claim form and printable slip | To be added |
+| Name | Student ID | Role
+|---|---|---|
+| Mominul Islam | 192-15-13156 | Architecture, DevOps, Server (API), DB Design, Project Lead
+| Md Abu Saim Sakib Afridi | 201-15-3355 | UI design, responsive layout
+| Md. Mayen | 024-222000-5101525 | UX, forms and their messages
+| Maidul Islam Moni | 201-15-14136 | Testing on phones, tablets and browsers
+| Mst. Sweety Akter | 221-15-4833 | Debugging, claim form and printable slip
 
 The role is the area a member is responsible for and presents. The contribution lists the work a member has finished.
