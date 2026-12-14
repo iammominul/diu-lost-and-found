@@ -1305,6 +1305,10 @@ input[type="file"]::file-selector-button {
     gap: 0.5rem;
 }
 
+.admin-table .button {
+    white-space: nowrap;
+}
+
 .badge--hidden {
     background: var(--color-danger-soft);
     color: var(--color-danger);
@@ -1396,10 +1400,11 @@ input[type="file"]::file-selector-button {
     overflow-wrap: anywhere;
 }
 
-/* Desktop: a normal table */
-@media (min-width: 1024px) {
+/* Desktop: a normal table with fixed columns, so long texts can't squeeze the others */
+@media (min-width: 1200px) {
     .admin-table {
         display: table;
+        table-layout: fixed;
         width: 100%;
         border: 1px solid var(--color-border);
         border-radius: var(--radius);
@@ -1443,16 +1448,13 @@ input[type="file"]::file-selector-button {
         display: none;
     }
 
-    .admin-table .row-actions {
-        min-width: 10rem;
-    }
-}
-
-@media (min-width: 1200px) {
-    .admin-table .row-actions {
-        flex-wrap: nowrap;
-        white-space: nowrap;
-    }
+    .col-slip { width: 8rem; }
+    .col-item { width: 11rem; }
+    .col-person { width: 11.5rem; }
+    .col-place { width: 11rem; }
+    .col-count { width: 5.5rem; }
+    .col-status { width: 11rem; }
+    .col-actions { width: 20.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
