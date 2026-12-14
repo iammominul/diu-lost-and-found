@@ -4,6 +4,8 @@ A campus lost and found portal for Daffodil International University. Report an 
 
 **Live site:** https://sp3.mominulislam.com
 
+**Try the admin page:** choose **Admin login** in the left menu and log in as `admin` with the password `test12345`.
+
 Course project for CSE316 Software Project III, Department of CSE, DIU. This is a student project, not an official DIU service.
 
 ![Home page](docs/screenshots/home-desktop.png)
@@ -31,7 +33,9 @@ Course project for CSE316 Software Project III, Department of CSE, DIU. This is 
 |---|---|---|
 | ![Item Listings](docs/screenshots/listings-desktop.png) | ![Report Item](docs/screenshots/report-desktop.png) | ![Item Listings on a phone](docs/screenshots/listings-phone.png) |
 
-![Admin page](docs/screenshots/admin-desktop.png)
+| Admin login | Admin page |
+|---|---|
+| ![Admin login](docs/screenshots/admin-login-desktop.png) | ![Admin page](docs/screenshots/admin-desktop.png) |
 
 ## Technologies
 
@@ -117,10 +121,10 @@ See [Requirements and design](docs/requirements.md) for the functional requireme
 
 ## Group members
 
-| Name | Student ID | Contribution |
-|---|---|---|
-| Mominul Islam | 192-15-13156 | To be added |
-| Md Abu Saim Sakib Afridi | 201-15-3355 | To be added |
-| Md. Mayen | 024-222000-5101525 | To be added |
-| Maidul Islam Moni | 201-15-14136 | To be added |
-| Mst. Sweety Akter | 221-15-4833 | To be added |
+| Name | Student ID | Presents in the viva | Contribution |
+|---|---|---|---|
+| Mominul Islam | 192-15-13156 | Architecture, PHP API, database, admin login and security, deployment, search and filters | To be added |
+| Md Abu Saim Sakib Afridi | 201-15-3355 | Home page and responsive layout | To be added |
+| Md. Mayen | 024-222000-5101525 | Report form and its checks | To be added |
+| Maidul Islam Moni | 201-15-14136 | Optional photo and item details | To be added |
+| Mst. Sweety Akter | 221-15-4833 | Claim form and printable slip | To be added |
