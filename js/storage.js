@@ -3,6 +3,7 @@
 // browser's Local Storage as JSON text, so they stay after the page is closed.
 
 const ITEMS_KEY = 'diu-lost-found-items';
+const CLAIMS_KEY = 'diu-lost-found-claims';
 
 // Returns the saved list, or null when nothing (or something unreadable) is saved
 function readList(key) {
@@ -59,11 +60,52 @@ function setItemStatus(id, status) {
     return writeList(ITEMS_KEY, items);
 }
 
+// ---------- Claims ----------
+
+// Only found items that are still waiting can be claimed, and not by the finder
+function canBeClaimed(item) {
+    return item.type === 'found' && item.status === 'open' && !item.isMine;
+}
+
+function loadClaims() {
+    return readList(CLAIMS_KEY) || [];
+}
+
+function addClaim(claim) {
+    return writeList(CLAIMS_KEY, loadClaims().concat(claim));
+}
+
+function findClaim(number) {
+    return loadClaims().find(function (claim) { return claim.number === number; });
+}
+
+function findClaimByItem(itemId) {
+    return loadClaims().find(function (claim) { return claim.itemId === itemId; });
+}
+
+// Hyphens are ignored, so 12-345 and 12345 count as the same student ID
+function findClaimByStudent(itemId, studentId) {
+    const digits = studentId.replaceAll('-', '');
+    return loadClaims().find(function (claim) {
+        return claim.itemId === itemId && claim.studentId.replaceAll('-', '') === digits;
+    });
+}
+
+// LF-0001, LF-0002, ...
+function nextClaimNumber() {
+    return 'LF-' + String(loadClaims().length + 1).padStart(4, '0');
+}
+
+// ---------- Demo ----------
+
 // Goes back to the sample items. Returns a function that undoes it.
 function resetDemo() {
     const savedItems = loadItems();
+    const savedClaims = loadClaims();
     writeList(ITEMS_KEY, createSampleItems());
+    writeList(CLAIMS_KEY, []);
     return function () {
         writeList(ITEMS_KEY, savedItems);
+        writeList(CLAIMS_KEY, savedClaims);
     };
 }

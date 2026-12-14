@@ -2,7 +2,7 @@
    DIU Lost and Found - styles for every page
    1 Theme   2 Base   3 Layout   4 Buttons   5 Form fields
    6 Filters   7 Item cards   8 Forms   9 Messages
-   10 Home page   11 Item details
+   10 Home page   11 Item details   12 Claim form and slip
    ========================================================================== */
 
 /* ---------- 1 Theme ---------- */
@@ -1077,6 +1077,65 @@ textarea.control {
     margin-top: 2rem;
     color: var(--color-muted);
     font-size: 0.875rem;
+}
+
+/* ---------- 12 Claim form and slip ---------- */
+.claim-layout {
+    display: grid;
+    align-items: start;
+    gap: 1rem;
+}
+
+.slip {
+    max-width: 40rem;
+    padding: 1.25rem;
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    overflow-wrap: anywhere;
+}
+
+.slip-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.slip-number {
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.slip-desk {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px dashed var(--color-muted);
+}
+
+.slip-small {
+    margin-top: 1rem;
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+}
+
+.slip-back {
+    margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+    .claim-layout {
+        grid-template-columns: 17rem minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .slip {
+        padding: 1.75rem;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

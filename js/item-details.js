@@ -50,6 +50,12 @@ function showActions(item) {
         detailsActions.append(createActionButton('Mark as returned', function () { changeStatus(item, 'returned'); }));
     } else if (item.isMine) {
         detailsActions.append(createActionButton('Open it again', function () { changeStatus(item, 'open'); }));
+    } else if (canBeClaimed(item)) {
+        const earlierClaim = findClaimByItem(item.id);
+        if (earlierClaim) {
+            detailsActions.append(createActionLink('View claim slip', 'claim.html?claim=' + earlierClaim.number, 'button'));
+        }
+        detailsActions.append(createActionLink('Claim this item', 'claim.html?item=' + item.id, 'button button--primary'));
     }
 }
 
