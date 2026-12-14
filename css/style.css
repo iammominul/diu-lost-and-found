@@ -76,6 +76,11 @@ h1 { font-size: 1.75rem; }
 h2 { font-size: 1.25rem; }
 h3 { font-size: 1rem; }
 
+/* Avoids a last line with a single word */
+p {
+    text-wrap: pretty;
+}
+
 ul, ol {
     padding: 0;
     list-style: none;
@@ -379,7 +384,7 @@ button {
 }
 
 .button:hover {
-    background: #eef3f0;
+    background: var(--color-hover);
 }
 
 .button--primary {
@@ -413,7 +418,7 @@ button {
     width: 100%;
     min-height: 2.75rem;
     padding: 0.5rem 0.75rem;
-    border: 1px solid #84928b;
+    border: 1px solid var(--color-control);
     border-radius: var(--radius-small);
     background: var(--color-surface);
 }
@@ -479,7 +484,7 @@ button {
 }
 
 .chip[aria-pressed="true"] .chip-count {
-    background: rgba(255, 255, 255, 0.2);
+    background: var(--color-primary-dark);
 }
 
 .filters {
@@ -577,7 +582,10 @@ button {
 
 .item-body {
     display: grid;
+    flex: 1;
+    align-content: start;
     justify-items: start;
+    min-width: 0;
     gap: 0.375rem;
     padding: 1rem;
 }
@@ -667,7 +675,7 @@ button {
 
     .item-card .item-picture {
         flex-shrink: 0;
-        width: 7rem;
+        width: min(7rem, 32%);
         height: auto;
         font-size: 2rem;
     }
@@ -676,7 +684,7 @@ button {
     .item-card .item-picture img {
         position: absolute;
         inset: 0 auto 0 0;
-        width: 7rem;
+        width: min(7rem, 32%);
         height: 100%;
     }
 
@@ -766,7 +774,7 @@ textarea.control {
     align-items: center;
     gap: 0.75rem;
     padding: 0.875rem 1rem;
-    border: 1px solid #84928b;
+    border: 1px solid var(--color-control);
     border-radius: var(--radius-small);
     cursor: pointer;
 }
@@ -1148,7 +1156,7 @@ textarea.control {
 }
 
 .details-close:hover {
-    background: #eef3f0;
+    background: var(--color-hover);
 }
 
 .details-body {
@@ -1189,6 +1197,7 @@ textarea.control {
 /* ---------- 12 Claim form and slip ---------- */
 .claim-layout {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
     gap: 1rem;
 }
