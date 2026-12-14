@@ -46,16 +46,18 @@
         </header>
 
         <main id="main" class="page-main">
-            <p id="load-message" class="load-message" role="status">Loading...</p>
+            <header id="claim-header" class="page-header">
+                <div>
+                    <h1>Claim an item</h1>
+                    <p>Get a slip for the lost and found desk.</p>
+                </div>
+            </header>
+
+            <!-- Loading, or what went wrong (js/loading.js) -->
+            <div id="load-message" class="state" role="status"></div>
 
             <!-- js/claim.js shows one of the three sections below -->
             <section id="claim-section" hidden>
-                <header class="page-header">
-                    <div>
-                        <h1>Claim this item</h1>
-                        <p>Fill in the form to get a slip for the lost and found desk. This is a demo, so use a made-up name and ID.</p>
-                    </div>
-                </header>
                 <div class="claim-layout">
                     <ul id="claim-item"></ul>
                     <form id="claim-form" class="panel form" novalidate>
@@ -119,11 +121,11 @@
                 <p class="slip-back"><a href="items.html">Back to item listings</a></p>
             </section>
 
-            <section id="missing-section" class="empty-state" hidden>
+            <section id="missing-section" class="state" hidden>
                 <i class="fa-solid fa-box-open" aria-hidden="true"></i>
-                <h1>Nothing to claim here</h1>
+                <h2 class="state-title">Nothing to claim here</h2>
                 <p>Only found items that are still waiting for their owner can be claimed.</p>
-                <a href="items.html" class="button button--primary">See item listings</a>
+                <a href="items.html" class="button">See all items</a>
             </section>
         </main>
 

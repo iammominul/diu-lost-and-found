@@ -118,6 +118,40 @@ function createClaimRow(claim) {
     return row;
 }
 
+function showView(view) {
+    selectedView = view;
+    showTables();
+}
+
+function clearSearch() {
+    searchInput.value = '';
+    showTables();
+    searchInput.focus();
+}
+
+// otherCount is how many rows the other table has for the same search, so a
+// student ID typed in the wrong table is still found
+function showEmptyMessage(otherCount) {
+    const searchText = searchInput.value.trim();
+    if (!searchText) {
+        fillState(emptyMessage, 'fa-box-open', 'No ' + selectedView + ' yet', 'New ones appear here by themselves.');
+        return;
+    }
+
+    const otherView = selectedView === 'reports' ? 'claims' : 'reports';
+    const title = 'No ' + selectedView + ' match "' + searchText + '"';
+    if (otherCount > 0) {
+        fillState(
+            emptyMessage, 'fa-magnifying-glass', title,
+            'There are matches under ' + (otherView === 'claims' ? 'Claims' : 'Reports') + ': ' + otherCount + '.',
+            createStateButton('Show matching ' + otherView, function () { showView(otherView); })
+        );
+    } else {
+        fillState(emptyMessage, 'fa-magnifying-glass', title, 'Check the spelling or the number.',
+            createStateButton('Clear search', clearSearch));
+    }
+}
+
 function showTables() {
     const focusedId = document.activeElement.id;
     const items = allItems.filter(matchesReport);
@@ -136,9 +170,9 @@ function showTables() {
     });
 
     emptyMessage.hidden = rowCount > 0;
-    emptyMessage.textContent = searchInput.value.trim()
-        ? 'Nothing matches "' + searchInput.value.trim() + '".'
-        : 'Nothing here yet.';
+    if (rowCount === 0) {
+        showEmptyMessage(selectedView === 'reports' ? claims.length : items.length);
+    }
 
     if (focusedId && document.getElementById(focusedId)) {
         document.getElementById(focusedId).focus();
@@ -204,10 +238,7 @@ deleteDialog.addEventListener('close', async function () {
 
 searchInput.addEventListener('input', showTables);
 viewButtons.forEach(function (button) {
-    button.addEventListener('click', function () {
-        selectedView = button.dataset.view;
-        showTables();
-    });
+    button.addEventListener('click', function () { showView(button.dataset.view); });
 });
 document.getElementById('admin-search').addEventListener('submit', function (event) { event.preventDefault(); });
 

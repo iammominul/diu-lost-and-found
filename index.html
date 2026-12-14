@@ -70,8 +70,10 @@
                     <h2 id="recent-heading">Newest reports</h2>
                     <a href="items.html">See all items</a>
                 </div>
-                <p id="load-message" class="load-message" role="status">Loading...</p>
+                <!-- Loading, or what went wrong (js/loading.js) -->
+                <div id="load-message" class="state" role="status"></div>
                 <ul id="recent-items" class="item-grid item-grid--recent"></ul>
+                <div id="no-recent-items" class="state" hidden></div>
             </section>
 
             <section class="section" aria-labelledby="steps-heading">

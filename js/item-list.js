@@ -13,7 +13,6 @@ const statusChips = Array.from(document.querySelectorAll('.chip'));
 const itemList = document.getElementById('item-list');
 const resultCount = document.getElementById('result-count');
 const emptyState = document.getElementById('empty-state');
-const emptyMessage = document.getElementById('empty-message');
 
 let allItems = null;    // filled by openListings()
 let selectedStatus = 'all';
@@ -80,12 +79,27 @@ function showItems() {
     itemList.replaceChildren(...visibleItems.map(createItemCard));
     updateChips(matchingItems);
 
-    const searchText = searchInput.value.trim();
     resultCount.textContent = 'Showing ' + visibleItems.length + ' of ' + allItems.length + ' items';
     emptyState.hidden = visibleItems.length > 0;
-    emptyMessage.textContent = searchText
-        ? 'No items match "' + searchText + '" with these filters.'
-        : 'No items match these filters.';
+    if (visibleItems.length === 0) {
+        showEmptyState();
+    }
+}
+
+// Nothing to show: either nothing is reported yet, or nothing matches
+function showEmptyState() {
+    if (allItems.length === 0) {
+        fillState(emptyState, 'fa-box-open', 'No items yet', 'Items appear here as soon as someone reports one.');
+        return;
+    }
+    const searchText = searchInput.value.trim();
+    fillState(
+        emptyState,
+        'fa-magnifying-glass',
+        searchText ? 'No items match "' + searchText + '"' : 'No items match these filters',
+        'Try another word, or look at all items.',
+        createStateButton('Clear search and filters', clearFilters)
+    );
 }
 
 function findItem(id) {
@@ -114,7 +128,6 @@ statusChips.forEach(function (chip) {
         showItems();
     });
 });
-document.getElementById('clear-filters').addEventListener('click', clearFilters);
 
 // Pressing Enter in the search box must not reload the page
 document.getElementById('filters').addEventListener('submit', function (event) {

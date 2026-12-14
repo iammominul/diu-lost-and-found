@@ -53,7 +53,8 @@
                 <button id="log-out" type="button" class="button"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>Log out</button>
             </header>
 
-            <p id="load-message" class="load-message" role="status">Loading...</p>
+            <!-- Loading, or what went wrong (js/loading.js) -->
+            <div id="load-message" class="state" role="status"></div>
 
             <!-- Both tables are filled in by js/admin.js -->
             <div id="admin-content" hidden>
@@ -83,7 +84,7 @@
                     <tbody></tbody>
                 </table>
 
-                <p id="empty-message" class="empty-state" hidden></p>
+                <div id="empty-message" class="state" hidden></div>
             </div>
 
             <dialog id="delete-dialog" class="details confirm" aria-labelledby="delete-title">

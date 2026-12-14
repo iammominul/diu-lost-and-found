@@ -13,6 +13,8 @@ function showSection(id) {
     ['claim-section', 'slip-section', 'missing-section'].forEach(function (sectionId) {
         document.getElementById(sectionId).hidden = sectionId !== id;
     });
+    // The slip has its own title
+    document.getElementById('claim-header').hidden = id === 'slip-section';
 }
 
 function setText(id, text) {
