@@ -54,7 +54,7 @@
                 <a href="report.html" class="button button--primary"><i class="fa-solid fa-plus" aria-hidden="true"></i>Report an item</a>
             </header>
 
-            <!-- Search, filters and sorting (js/item-list.js) -->
+            <!-- Filters, search and sorting (js/item-list.js) -->
             <div class="chips" role="group" aria-label="Show items by status">
                 <button type="button" class="chip" data-status="all" aria-pressed="true">All <span class="chip-count"></span></button>
                 <button type="button" class="chip" data-status="lost" aria-pressed="false">Lost <span class="chip-count"></span></button>
@@ -73,14 +73,16 @@
                 <select id="location-filter" class="control" aria-label="Place">
                     <option value="all">All places</option>
                 </select>
+            </form>
+
+            <div class="list-bar">
+                <p id="result-count" class="result-count" aria-live="polite"></p>
                 <select id="sort" class="control sort-field" aria-label="Sort items">
                     <option value="newest">Newest first</option>
                     <option value="oldest">Oldest first</option>
                     <option value="title">Title A to Z</option>
                 </select>
-            </form>
-
-            <p id="result-count" class="result-count" aria-live="polite"></p>
+            </div>
 
             <!-- Loading, or what went wrong (js/loading.js) -->
             <div id="load-message" class="state" role="status"></div>
