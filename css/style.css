@@ -132,6 +132,7 @@ button {
     display: flex;
     flex-direction: column;
     width: var(--sidebar-width);
+    overflow-y: auto;
     background: var(--color-primary-dark);
     color: #ffffff;
     transform: translateX(-100%);
@@ -180,10 +181,10 @@ button {
 
 .sidebar-nav {
     flex: 1;
-    display: grid;
-    align-content: start;
+    display: flex;
+    flex-direction: column;
     gap: 0.25rem;
-    padding: 1.25rem 0.75rem;
+    padding: 1.25rem 0.75rem 0;
 }
 
 .sidebar-nav a {
@@ -209,9 +210,9 @@ button {
     color: #ffffff;
 }
 
-/* The admin link stands apart from the links for visitors */
+/* The admin link is at the bottom, apart from the links for visitors */
 .sidebar-nav .nav-admin {
-    margin-top: 0.75rem;
+    margin-top: auto;
     border: 1px solid var(--color-accent);
     color: var(--color-accent);
 }
