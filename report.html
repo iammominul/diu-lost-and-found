@@ -11,6 +11,12 @@
     <link rel="stylesheet" href="assets/icons/css/solid.min.css">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/navbar.js" defer></script>
+    <script src="js/campus-data.js" defer></script>
+    <script src="js/dates.js" defer></script>
+    <script src="js/sample-data.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/form-validation.js" defer></script>
+    <script src="js/report-form.js" defer></script>
 </head>
 <body>
     <a href="#main" class="skip-link">Skip to content</a>
@@ -40,9 +46,81 @@
             <header class="page-header">
                 <div>
                     <h1>Report an item</h1>
-                    <p>Tell the campus what you lost or found.</p>
+                    <p>Tell the campus what you lost or found. It takes about a minute.</p>
                 </div>
             </header>
+
+            <!-- Checked by js/form-validation.js and saved by js/report-form.js -->
+            <form id="report-form" class="panel form" novalidate>
+                <fieldset class="choices">
+                    <legend class="field-label">What happened?</legend>
+                    <label class="choice">
+                        <input type="radio" name="type" value="lost" checked>
+                        <span><strong>I lost something</strong>Others can look out for it</span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" name="type" value="found">
+                        <span><strong>I found something</strong>Help it get back to its owner</span>
+                    </label>
+                </fieldset>
+
+                <p id="found-note" class="note" hidden>
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <span>Please hand the item in at the <strong data-desk="name"></strong>, <span data-desk="place"></span>. The owner collects it there.</span>
+                </p>
+
+                <div class="field">
+                    <label for="title" class="field-label">What is it?</label>
+                    <input id="title" name="title" type="text" class="control" placeholder="e.g. Black umbrella"
+                           required minlength="3" maxlength="60" autocomplete="off" aria-describedby="title-error"
+                           data-required-message="Enter a short name for the item.">
+                    <p id="title-error" class="field-error" hidden></p>
+                </div>
+
+                <div class="field-row">
+                    <div class="field">
+                        <label for="category" class="field-label">Category</label>
+                        <select id="category" name="category" class="control" required aria-describedby="category-error"
+                                data-required-message="Choose a category.">
+                            <option value="">Choose one</option>
+                        </select>
+                        <p id="category-error" class="field-error" hidden></p>
+                    </div>
+                    <div class="field">
+                        <label for="location" id="location-label" class="field-label">Where did you lose it?</label>
+                        <select id="location" name="location" class="control" required aria-describedby="location-error"
+                                data-required-message="Choose a place.">
+                            <option value="">Choose one</option>
+                        </select>
+                        <p id="location-error" class="field-error" hidden></p>
+                    </div>
+                    <div class="field">
+                        <label for="date" id="date-label" class="field-label">When did you lose it?</label>
+                        <input id="date" name="date" type="date" class="control" required aria-describedby="date-error"
+                               data-required-message="Choose a date.">
+                        <p id="date-error" class="field-error" hidden></p>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <div class="label-row">
+                        <label for="description" class="field-label">Description</label>
+                        <span id="description-counter" class="field-hint"></span>
+                    </div>
+                    <textarea id="description" name="description" class="control" rows="4"
+                              required minlength="10" maxlength="300" aria-describedby="description-hint description-error"
+                              data-required-message="Add a short description."></textarea>
+                    <p id="description-hint" class="field-hint"></p>
+                    <p id="description-error" class="field-error" hidden></p>
+                </div>
+
+                <p id="form-message" class="note note--error" role="alert" hidden></p>
+
+                <div class="form-actions">
+                    <a href="items.html" class="button">Cancel</a>
+                    <button type="submit" class="button button--primary">Submit report</button>
+                </div>
+            </form>
         </main>
 
         <footer class="page-footer">

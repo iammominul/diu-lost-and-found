@@ -114,3 +114,14 @@ document.getElementById('filters').addEventListener('submit', function (event) {
 });
 
 showItems();
+
+// After a report is submitted, items.html?new=ID points out the new item
+const newItem = findItem(new URLSearchParams(window.location.search).get('new'));
+if (newItem) {
+    const newCard = itemList.querySelector('[data-item-id="' + newItem.id + '"]');
+    newCard.classList.add('item-card--new');
+    newCard.scrollIntoView({ block: 'center' });
+    showToast('"' + newItem.title + '" was added to the listings.');
+    // Remove ?new=ID from the address, so a reload doesn't repeat the message
+    window.history.replaceState(null, '', 'items.html');
+}
